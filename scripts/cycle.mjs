@@ -89,8 +89,13 @@ async function main() {
   mkdirSync(releaseDir, { recursive: true });
   const rollbackOnly = process.argv.includes("--rollback");
   if (rollbackOnly) {
-    restore(true);
-    console.log("rollback-complete");
+    const prior = join(backupDir, "health.tsx");
+    if (existsSync(prior)) {
+      copyFileSync(prior, healthPath);
+      console.log("rollback-restored");
+    } else {
+      console.log("nothing-to-restore");
+    }
     return;
   }
 
