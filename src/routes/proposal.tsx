@@ -48,6 +48,7 @@ function ProposalPage() {
         {(
           [
             ["Prepared", submissionState.prepared],
+            ["Owner approved", submissionState.ownerApproved],
             ["Submitted", submissionState.submitted],
             ["Accepted", submissionState.accepted],
             ["Deployed", submissionState.deployed],

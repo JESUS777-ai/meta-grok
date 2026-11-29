@@ -2,7 +2,7 @@
 
 Title: Add the meta-grok-scripture skill for Grok Build review
 
-This body is ready to paste. No pull request was opened. GitHub is not authenticated from this environment, and this process cannot push to `xai-org/plugin-marketplace`.
+This body is ready to paste. No pull request was opened. GitHub is not authenticated, this repository has no remote, and the account owner has not approved a push.
 
 ## Scope
 

@@ -52,6 +52,7 @@ describe("production stages", () => {
     ) as typeof submissionState;
     assert.deepEqual(states, submissionState);
     assert.equal(states.submitted, false);
+    assert.equal(states.ownerApproved, false);
     assert.equal(states.accepted, false);
     assert.equal(states.deployed, false);
     assert.equal(states.globallyAvailable, false);
@@ -63,5 +64,8 @@ describe("production stages", () => {
     assert.equal(validation.urlEntryWithoutSha, "fail");
     const readme = readFileSync(new URL("../../packages/meta-grok-plugin/README.md", import.meta.url), "utf8");
     assert.match(readme, /not listed/);
+    assert.match(readme, /tanach\.us/);
+    assert.match(readme, /Owner approved a push/);
+    assert.doesNotMatch(readme, /public-domain Bible text/);
   });
 });
