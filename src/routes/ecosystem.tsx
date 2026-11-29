@@ -1,29 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
-import { experiences, missionComplete, rolloutParts } from "@/lib/ecosystem";
+import { matrix, missionComplete, rolloutParts } from "@/lib/ecosystem";
+import { localScriptureContract } from "@/lib/independent-contract";
+import { integrationSpecs } from "@/lib/integration-specs";
 
 export const Route = createFileRoute("/ecosystem")({ component: EcosystemPage });
 
+const fields = [
+  ["Interface", "interface"],
+  ["Contract", "contract"],
+  ["Permissions", "permissions"],
+  ["Infrastructure", "infrastructure"],
+  ["Privacy", "privacy"],
+  ["Testing", "testing"],
+  ["Rollout", "rollout"],
+  ["Missing", "missing"],
+  ["Built without xAI", "independent"],
+] as const;
+
 function EcosystemPage() {
+  const rows = matrix();
+  const local = localScriptureContract();
   return (
     <SiteFrame>
       <PageTitle
         kicker="Ecosystem"
         title="Not installed in any Grok experience."
-        lede="The mission is availability to every Grok user. A website, an API key, and an unsent plugin do not do that. Nothing below is verified as a native install."
+        lede="Each specification is separate. The matrix turns operational only when deployment evidence is accepted. A self-filed claim is not evidence. No deploy endpoint was called."
       />
       <p className="border border-line bg-lamp-soft p-4 text-sm">
-        Available to every Grok user: {missionComplete() ? "yes" : "no"}.
+        Available to every Grok user: {missionComplete() ? "yes" : "no"}. Local scripture contract ready: {local.ready ? "yes" : "no"}. Grok memory export: no.
       </p>
       <ul className="mt-6 space-y-3">
-        {experiences.map((row) => (
-          <li key={row.id} className="border border-line bg-surface p-4">
-            <p className="text-sm text-muted">{row.nativeInstall ? "Installed" : "Not installed"}</p>
-            <h2 className="font-display text-2xl">{row.name}</h2>
-            <p className="mt-2 text-sm">{row.required}</p>
-            <p className="mt-2 text-sm text-muted">Already in hand: {row.have}</p>
-          </li>
-        ))}
+        {rows.map((row) => {
+          const spec = integrationSpecs.find((item) => item.id === row.id);
+          return (
+            <li key={row.id} className="border border-line bg-surface p-4">
+              <p className="text-sm text-muted">{row.operational ? "Operational" : "Not operational"}</p>
+              <h2 className="font-display text-2xl">{row.name}</h2>
+              {spec ? (
+                <dl className="mt-3 space-y-2 text-sm">
+                  {fields.map(([label, key]) => (
+                    <div key={key}>
+                      <dt className="font-semibold">{label}</dt>
+                      <dd className="text-muted">{spec[key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+            </li>
+          );
+        })}
       </ul>
       <section className="mt-8">
         <h2 className="font-display text-2xl">Rollout parts</h2>

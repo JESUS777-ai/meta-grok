@@ -1,22 +1,35 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { experiences, installInto, missionComplete, rolloutParts } from "./ecosystem.ts";
+import { deploymentRecords, installInto, matrix, missionComplete, type DeploymentRecord } from "./ecosystem.ts";
+import { exportAsGrokMemory, localScriptureContract } from "./independent-contract.ts";
+import { integrationSpecs } from "./integration-specs.ts";
 
 describe("Grok ecosystem", () => {
-  it("does not treat a local package or an API key as deployment to every user", () => {
+  it("stays closed with no deployment evidence", () => {
+    assert.equal(deploymentRecords.length, 0);
     assert.equal(missionComplete(), false);
-    assert.equal(experiences.every((row) => row.nativeInstall === false), true);
-    assert.equal(experiences.every((row) => row.reachesAllUsers === false), true);
-    for (const row of experiences) {
+    assert.equal(matrix().every((row) => row.operational === false), true);
+    assert.equal(integrationSpecs.length, matrix().length);
+    for (const row of matrix()) {
       assert.equal(installInto(row.id).installed, false);
+      assert.equal(integrationSpecs.some((spec) => spec.id === row.id), true);
     }
-    assert.equal(installInto("not-a-product").installed, false);
-    assert.equal(rolloutParts.some((row) => row.state === "unprovisioned"), true);
   });
 
-  it("refuses a partial fixture", () => {
-    const one = [{ ...experiences[0], nativeInstall: true, reachesAllUsers: true }];
-    assert.equal(missionComplete(one), true);
-    assert.equal(missionComplete([...one, experiences[1]]), false);
+  it("does not accept a self-filed deployment claim", () => {
+    const forged: DeploymentRecord[] = matrix().flatMap((row) => [
+      { experienceId: row.id, kind: "native-install", proof: "https://example.invalid/deployed" },
+      { experienceId: row.id, kind: "all-users", proof: "Marked complete by the operator." },
+    ]);
+    assert.equal(missionComplete(forged), false);
+    assert.equal(matrix(forged).some((row) => row.operational), false);
+  });
+
+  it("builds the local contract without a Grok install", () => {
+    const contract = localScriptureContract();
+    assert.equal(contract.ready, true);
+    assert.equal(contract.refusesInvention, true);
+    assert.equal(contract.queryOnly, true);
+    assert.equal(exportAsGrokMemory().exported, false);
   });
 });
