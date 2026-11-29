@@ -1,0 +1,13 @@
+{
+  "name": "meta-grok-scripture",
+  "description": "Draft catalog entry. Not submitted. A remote listing needs a public git URL and a 40-character commit SHA. This package has neither.",
+  "category": "knowledge",
+  "source": {
+    "source": "url",
+    "url": "",
+    "sha": ""
+  },
+  "status": "draft",
+  "installsInto": "Grok Build, only after a merged marketplace pull request",
+  "doesNotInstallInto": "grok.com for every user"
+}

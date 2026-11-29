@@ -1,0 +1,12 @@
+{
+  "name": "meta-grok-scripture",
+  "version": "0.1.0",
+  "description": "Look up a public-domain World English Bible verse from words the person asked for. This plugin does not change grok.com and does not speak for God.",
+  "author": {
+    "name": "Meta-Grok review package",
+    "url": ""
+  },
+  "license": "MIT",
+  "keywords": ["scripture", "bible", "world-english-bible"],
+  "grokComInstall": false
+}

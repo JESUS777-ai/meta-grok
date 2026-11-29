@@ -82,7 +82,15 @@ export const surfaces: Surface[] = [
     status: "absent",
     endpoint: "None found",
     detail:
-      "No developer manifest, install hook, or permission was available here for adding a capability inside the Grok client.",
+      "No developer manifest, install hook, or permission was available here for adding a capability inside the Grok client. The Grok Build catalog is a different surface.",
+  },
+  {
+    id: "marketplace",
+    name: "Grok Build plugin catalog",
+    status: "listed",
+    endpoint: "https://github.com/xai-org/plugin-marketplace",
+    detail:
+      "Read on 2026-11-29. It indexes plugins for Grok Build. A listing needs a pull request, a pinned commit, and code-owner review. None was submitted. It does not install a feature for every grok.com user.",
   },
   {
     id: "weights",
