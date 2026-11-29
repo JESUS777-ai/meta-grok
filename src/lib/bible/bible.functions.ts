@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { answerFromCorpus } from "@/lib/bible/answer";
-import { originalBeside, type SourceVerse } from "@/lib/bible/original";
+import { GREEK_LABEL, HEBREW_LABEL, originalBeside, type OriginalChapter, type SourceVerse } from "@/lib/bible/original";
 import { crossReferences } from "@/lib/bible/catalog";
 import { asWeights, buildIndex, measureStudy, type Hit, type Verse } from "@/lib/bible/rank";
 import { chooseRanker } from "@/lib/govern/decide";
@@ -15,8 +15,7 @@ const queryInput = z.object({
 type Loaded = {
   index: ReturnType<typeof buildIndex>;
   study: ReturnType<typeof measureStudy>;
-  greek: SourceVerse[];
-  hebrew: SourceVerse[];
+  chapters: OriginalChapter[];
 };
 
 let loaded: Loaded | null = null;
@@ -26,18 +25,20 @@ async function load(): Promise<Loaded> {
   const web = (await import("./web.json")).default as {
     verses: Verse[];
   };
-  const greek = (await import("./tr-john.json")).default as {
-    verses: { verse: number; text: string }[];
-  };
-  const hebrew = (await import("./wlc-gen.json")).default as {
-    verses: { verse: number; text: string }[];
-  };
+  const greek1 = (await import("./tr-john.json")).default as { verses: SourceVerse[] };
+  const greek2 = (await import("./tr-john-2.json")).default as { verses: SourceVerse[] };
+  const hebrew1 = (await import("./wlc-gen.json")).default as { verses: SourceVerse[] };
+  const hebrew2 = (await import("./wlc-gen-2.json")).default as { verses: SourceVerse[] };
   const index = buildIndex(web.verses);
   loaded = {
     index,
     study: measureStudy(index),
-    greek: greek.verses,
-    hebrew: hebrew.verses,
+    chapters: [
+      { book: "John", chapter: 1, label: GREEK_LABEL, verses: greek1.verses },
+      { book: "John", chapter: 2, label: GREEK_LABEL, verses: greek2.verses },
+      { book: "Genesis", chapter: 1, label: HEBREW_LABEL, verses: hebrew1.verses },
+      { book: "Genesis", chapter: 2, label: HEBREW_LABEL, verses: hebrew2.verses },
+    ],
   };
   return loaded;
 }
@@ -65,6 +66,7 @@ export const scriptureStudy = createServerFn({ method: "POST" }).handler(async (
       productionCredential: false,
       weakCitationGuarded: true,
       originalChaptersWired: true,
+      secondChaptersAdded: true,
     }),
     grokWeights: "unchanged",
     productionDeploy: "blocked" as const,
@@ -80,11 +82,11 @@ export const searchScripture = createServerFn({ method: "POST" })
     languages: { label: string; text: string }[];
     links: { to: string; note: string }[];
   }> => {
-    const { index, study, greek, hebrew } = await load();
+    const { index, study, chapters } = await load();
     const weights = data.adapted === true ? asWeights(study.weights) : new Map<string, number>();
     const answer = answerFromCorpus(index, data.query, weights);
     const top = answer.scripture[0]?.ref;
-    const line = originalBeside(top ?? "", greek, hebrew);
+    const line = originalBeside(top ?? "", chapters);
     const languages = line ? [line] : [];
     const links = crossReferences
       .filter((link) => link.from === top)

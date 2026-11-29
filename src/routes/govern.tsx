@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { scriptureStudy } from "@/lib/bible/bible.functions";
+import { sourceInventory } from "@/lib/bible/sources";
 import { discern, type ClaimKind } from "@/lib/govern/discern";
 
 export const Route = createFileRoute("/govern")({
@@ -34,6 +35,17 @@ function GovernPage() {
               <p className="text-sm text-muted">{item.status}</p>
               <p className="font-semibold">{item.title}</p>
               <p className="mt-1 text-sm">{item.reason}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="mt-6">
+        <h2 className="font-display text-2xl">Named sources</h2>
+        <ul className="mt-3 space-y-2">
+          {sourceInventory.map((row) => (
+            <li key={row.id} className="border border-line bg-surface px-4 py-3 text-sm">
+              <span className="text-muted">{row.status}. </span>
+              {row.language}: {row.edition}. {row.coverage}.
             </li>
           ))}
         </ul>

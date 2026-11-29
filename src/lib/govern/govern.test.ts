@@ -35,6 +35,7 @@ describe("governance", () => {
       productionCredential: false,
       weakCitationGuarded: true,
       originalChaptersWired: false,
+      secondChaptersAdded: false,
     });
     assert.equal(plan.find((item) => item.id === "ranker")?.status, "done");
     assert.equal(plan.find((item) => item.id === "weak-citation")?.status, "done");
@@ -46,9 +47,22 @@ describe("governance", () => {
       productionCredential: false,
       weakCitationGuarded: true,
       originalChaptersWired: true,
+      secondChaptersAdded: false,
     });
     assert.equal(wired.find((item) => item.id === "original-languages")?.status, "done");
     assert.equal(wired.find((item) => item.id === "more-original")?.status, "next");
     assert.equal(wired.find((item) => item.id === "production")?.status, "blocked");
+    const added = planRoadmap({
+      retrievalHoldout: 1,
+      holdoutAfter: 0.7,
+      productionCredential: false,
+      weakCitationGuarded: true,
+      originalChaptersWired: true,
+      secondChaptersAdded: true,
+    });
+    assert.equal(added.find((item) => item.id === "more-original")?.status, "done");
+    assert.equal(added.find((item) => item.id === "aramaic")?.status, "next");
+    assert.equal(added.find((item) => item.id === "production")?.status, "blocked");
+    assert.equal(added.find((item) => item.id === "ranker")?.status, "done");
   });
 });

@@ -13,6 +13,7 @@ export function planRoadmap(facts: {
   productionCredential: boolean;
   weakCitationGuarded: boolean;
   originalChaptersWired: boolean;
+  secondChaptersAdded: boolean;
 }): RoadmapItem[] {
   const phraseWins = facts.retrievalHoldout >= facts.holdoutAfter;
   const items: RoadmapItem[] = [
@@ -42,9 +43,17 @@ export function planRoadmap(facts: {
     },
     {
       id: "more-original",
-      title: "Add another Greek or Hebrew chapter only from a named source file",
+      title: "Add the next complete chapter from the same named files",
+      status: facts.secondChaptersAdded ? "done" : "next",
+      reason: facts.secondChaptersAdded
+        ? "John 2 and Genesis 2 were copied after John 1 and Genesis 1 matched the same files verse for verse."
+        : "The next complete chapters are still missing.",
+    },
+    {
+      id: "aramaic",
+      title: "Add Aramaic only when a named source file is present",
       status: "waiting",
-      reason: "No other chapter is stored. Writing one from memory would be a false text.",
+      reason: "The source catalog that supplied the Greek and Hebrew has no Aramaic file. None was written from memory.",
     },
     {
       id: "production",
