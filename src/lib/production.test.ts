@@ -26,6 +26,7 @@ describe("production stages", () => {
     ) as { status: string; source: { sha: string }; listingEqualsGlobalIntegration: boolean };
     const pin = JSON.parse(readFileSync(new URL("./plugin-pin.json", import.meta.url), "utf8")) as {
       commit: string;
+      earlierPluginCommit: string;
       marketplaceSubmitted: boolean;
       listingEqualsGlobalIntegration: boolean;
     };
@@ -40,6 +41,8 @@ describe("production stages", () => {
     const kind = execFileSync("git", ["cat-file", "-t", pin.commit], { encoding: "utf8" }).trim();
     assert.equal(kind, "commit");
     execFileSync("git", ["cat-file", "-e", `${pin.commit}:packages/meta-grok-plugin/.grok-plugin/plugin.json`]);
+    execFileSync("git", ["cat-file", "-e", `${pin.commit}:packages/meta-grok-plugin/README.md`]);
+    execFileSync("git", ["cat-file", "-e", `${pin.earlierPluginCommit}:packages/meta-grok-plugin/.grok-plugin/plugin.json`]);
     const packagePin = JSON.parse(
       readFileSync(new URL("../../packages/meta-grok-plugin/PIN.json", import.meta.url), "utf8"),
     ) as { commit: string };

@@ -1,6 +1,7 @@
 {
-  "commit": "0c9f1296348c15c785ea9005b23fb66ea736eb38",
+  "commit": "9a00ecab4e05e71080fc20845a8aa762b82b0073",
+  "earlierPluginCommit": "0c9f1296348c15c785ea9005b23fb66ea736eb38",
   "marketplaceSubmitted": false,
   "listingEqualsGlobalIntegration": false,
-  "note": "This is the local git commit that contains the plugin files. It is not a GitHub marketplace pin. No pull request was opened."
+  "note": "The commit contains the review package, including the README. It is a local git commit, not a marketplace pin. No pull request was opened."
 }
