@@ -14,6 +14,7 @@ const LINKS = [
   { to: "/memory", label: "Memory" },
   { to: "/boundary", label: "Boundary" },
   { to: "/proposal", label: "Proposal" },
+  { to: "/access", label: "Access" },
 ] as const;
 
 export function SiteFrame({ children }: { children: ReactNode }) {
