@@ -1,0 +1,21 @@
+{
+  "id": "cycle-2",
+  "status": "passed",
+  "at": "2026-11-29T22:38:11.529Z",
+  "preview": "ship",
+  "production": "blocked",
+  "reason": "Preview checks passed. No production deploy credential is available to this process.",
+  "git": true,
+  "databaseUrl": false,
+  "xaiKey": true,
+  "vercelToken": false,
+  "health": true,
+  "rollback": false,
+  "wroteHealthRoute": false,
+  "missing": [
+    "VERCEL_TOKEN",
+    "DATABASE_URL for a hosted board outside this preview",
+    "A Grok client source repository",
+    "A production admin API"
+  ]
+}
