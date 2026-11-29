@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { buildSpec, chatSpec, grokSurfaces } from "@/lib/grok-surfaces";
 import pin from "@/lib/plugin-pin.json";
+import publication from "@/lib/publication-status.json";
 import { authorizationNeeds, productionIntegrated, stages } from "@/lib/production";
 import { submissionState } from "@/lib/submission-state";
 
@@ -44,6 +45,26 @@ function ProposalPage() {
         Global rollout verified: {productionIntegrated() ? "yes" : "no"}. Marketplace pull request opened: {pin.marketplaceSubmitted ? "yes" : "no"}.
         Local plugin commit: {pin.commit || "not pinned yet"}.
       </p>
+      <ul className="mt-4 grid grid-cols-2 gap-3 text-sm">
+        <li className="border border-line bg-surface p-3">
+          <p className="text-muted">Repository</p>
+          <p className="font-semibold">Local only</p>
+          <p className="mt-1 break-all">{publication.publicUrl ?? "No public URL."}</p>
+        </li>
+        <li className="border border-line bg-surface p-3">
+          <p className="text-muted">Marketplace</p>
+          <p className="font-semibold">Not submitted</p>
+        </li>
+        <li className="border border-line bg-surface p-3">
+          <p className="text-muted">Grok integration</p>
+          <p className="font-semibold">Not integrated</p>
+        </li>
+        <li className="border border-line bg-surface p-3">
+          <p className="text-muted">Global deployment</p>
+          <p className="font-semibold">Not deployed</p>
+        </li>
+      </ul>
+      <p className="mt-3 break-all text-sm text-muted">Clean local commit {publication.localCleanCommit}</p>
       <ul className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
         {(
           [

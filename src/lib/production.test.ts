@@ -67,5 +67,24 @@ describe("production stages", () => {
     assert.match(readme, /tanach\.us/);
     assert.match(readme, /Owner approved a push/);
     assert.doesNotMatch(readme, /public-domain Bible text/);
+    const publication = JSON.parse(readFileSync(new URL("./publication-status.json", import.meta.url), "utf8")) as {
+      publicUrl: string | null;
+      localCleanCommit: string;
+      repositoryPublication: string;
+      marketplaceAcceptance: string;
+      grokIntegration: string;
+      globalDeployment: string;
+      pushAuthorized: boolean;
+    };
+    assert.equal(publication.publicUrl, null);
+    assert.equal(publication.repositoryPublication, "local-only");
+    assert.equal(publication.marketplaceAcceptance, "not-submitted");
+    assert.equal(publication.grokIntegration, "not-integrated");
+    assert.equal(publication.globalDeployment, "not-deployed");
+    assert.equal(publication.pushAuthorized, false);
+    assert.match(publication.localCleanCommit, /^[0-9a-f]{40}$/);
+    const clean = execFileSync("git", ["rev-parse", "public-plugin"], { encoding: "utf8" }).trim();
+    assert.equal(clean, publication.localCleanCommit);
+    execFileSync("git", ["cat-file", "-e", `${clean}:skills/scripture/SKILL.md`]);
   });
 });
