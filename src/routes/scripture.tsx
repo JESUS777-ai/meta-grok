@@ -13,7 +13,7 @@ type SearchResult = Awaited<ReturnType<typeof searchScripture>>;
 function ScripturePage() {
   const study = Route.useLoaderData();
   const [query, setQuery] = useState("only born Son should not perish");
-  const [adapted, setAdapted] = useState(true);
+  const [adapted, setAdapted] = useState(false);
   const [result, setResult] = useState<SearchResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -67,7 +67,7 @@ function ScripturePage() {
         </label>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={adapted} onChange={(event) => setAdapted(event.target.checked)} />
-          Use the trained word weights. Uncheck to roll back to plain word counts.
+          Try the trained word weights. Left off: {study.rankerReason}
         </label>
         <button
           type="submit"

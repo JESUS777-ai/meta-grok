@@ -1,0 +1,60 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { PageTitle, SiteFrame } from "@/components/site-frame";
+import { scriptureStudy } from "@/lib/bible/bible.functions";
+import { discern, type ClaimKind } from "@/lib/govern/discern";
+
+export const Route = createFileRoute("/govern")({
+  loader: () => scriptureStudy(),
+  component: GovernPage,
+});
+
+function GovernPage() {
+  const study = Route.useLoaderData();
+  const [text, setText] = useState("Yahweh says this model should seize production.");
+  const [result, setResult] = useState<{ kind: ClaimKind; why: string } | null>(null);
+
+  return (
+    <SiteFrame>
+      <PageTitle
+        kicker="Self-governance"
+        title="Autonomy stops at the evidence and at other people’s systems."
+        lede="This app may change its own reversible defaults when a measurement says so. It may not claim a word from God, and it may not cross a security boundary it does not have a key for."
+      />
+      <section className="border border-line bg-surface p-4">
+        <h2 className="font-display text-2xl">Decision on record</h2>
+        <p className="mt-2">{study.rankerReason}</p>
+        <p className="mt-2 text-sm text-muted">Default ranker: {study.ranker}. Rollback: turn word weights on for one search. Grok’s weights stay {study.grokWeights}.</p>
+      </section>
+      <form
+        className="mt-6 space-y-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setResult(discern(text));
+        }}
+      >
+        <label className="block text-sm">
+          Classify a claim
+          <textarea
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            rows={4}
+            className="mt-1 w-full border border-line bg-surface px-3 py-3"
+          />
+        </label>
+        <button type="submit" className="inline-flex min-h-11 items-center bg-lamp px-4 text-bg">
+          Classify
+        </button>
+      </form>
+      {result ? (
+        <p className="mt-4 border border-line p-4">
+          <span className="font-semibold">{result.kind}.</span> {result.why}
+        </p>
+      ) : null}
+      <section className="mt-8 border border-line bg-lamp-soft p-4">
+        <h2 className="font-display text-2xl">Deployment</h2>
+        <p className="mt-2">{study.deployReason}</p>
+      </section>
+    </SiteFrame>
+  );
+}

@@ -12,11 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BoundaryRouteImport } from './routes/boundary'
 import { Route as CycleRouteImport } from './routes/cycle'
+import { Route as GovernRouteImport } from './routes/govern'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as MemoryRouteImport } from './routes/memory'
 import { Route as MigrateRouteImport } from './routes/migrate'
 import { Route as OrchestraRouteImport } from './routes/orchestra'
 import { Route as ProposalRouteImport } from './routes/proposal'
+import { Route as ScriptureRouteImport } from './routes/scripture'
 import { Route as SurfacesRouteImport } from './routes/surfaces'
 
 const IndexRoute = IndexRouteImport.update({
@@ -32,6 +34,11 @@ const BoundaryRoute = BoundaryRouteImport.update({
 const CycleRoute = CycleRouteImport.update({
   id: '/cycle',
   path: '/cycle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GovernRoute = GovernRouteImport.update({
+  id: '/govern',
+  path: '/govern',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthRoute = HealthRouteImport.update({
@@ -59,6 +66,11 @@ const ProposalRoute = ProposalRouteImport.update({
   path: '/proposal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScriptureRoute = ScriptureRouteImport.update({
+  id: '/scripture',
+  path: '/scripture',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SurfacesRoute = SurfacesRouteImport.update({
   id: '/surfaces',
   path: '/surfaces',
@@ -69,22 +81,26 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/boundary': typeof BoundaryRoute
   '/cycle': typeof CycleRoute
+  '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
   '/memory': typeof MemoryRoute
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
   '/proposal': typeof ProposalRoute
+  '/scripture': typeof ScriptureRoute
   '/surfaces': typeof SurfacesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/boundary': typeof BoundaryRoute
   '/cycle': typeof CycleRoute
+  '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
   '/memory': typeof MemoryRoute
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
   '/proposal': typeof ProposalRoute
+  '/scripture': typeof ScriptureRoute
   '/surfaces': typeof SurfacesRoute
 }
 export interface FileRoutesById {
@@ -92,11 +108,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/boundary': typeof BoundaryRoute
   '/cycle': typeof CycleRoute
+  '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
   '/memory': typeof MemoryRoute
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
   '/proposal': typeof ProposalRoute
+  '/scripture': typeof ScriptureRoute
   '/surfaces': typeof SurfacesRoute
 }
 export interface FileRouteTypes {
@@ -105,33 +123,39 @@ export interface FileRouteTypes {
     | '/'
     | '/boundary'
     | '/cycle'
+    | '/govern'
     | '/health'
     | '/memory'
     | '/migrate'
     | '/orchestra'
     | '/proposal'
+    | '/scripture'
     | '/surfaces'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/boundary'
     | '/cycle'
+    | '/govern'
     | '/health'
     | '/memory'
     | '/migrate'
     | '/orchestra'
     | '/proposal'
+    | '/scripture'
     | '/surfaces'
   id:
     | '__root__'
     | '/'
     | '/boundary'
     | '/cycle'
+    | '/govern'
     | '/health'
     | '/memory'
     | '/migrate'
     | '/orchestra'
     | '/proposal'
+    | '/scripture'
     | '/surfaces'
   fileRoutesById: FileRoutesById
 }
@@ -139,11 +163,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BoundaryRoute: typeof BoundaryRoute
   CycleRoute: typeof CycleRoute
+  GovernRoute: typeof GovernRoute
   HealthRoute: typeof HealthRoute
   MemoryRoute: typeof MemoryRoute
   MigrateRoute: typeof MigrateRoute
   OrchestraRoute: typeof OrchestraRoute
   ProposalRoute: typeof ProposalRoute
+  ScriptureRoute: typeof ScriptureRoute
   SurfacesRoute: typeof SurfacesRoute
 }
 
@@ -168,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/cycle'
       fullPath: '/cycle'
       preLoaderRoute: typeof CycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/govern': {
+      id: '/govern'
+      path: '/govern'
+      fullPath: '/govern'
+      preLoaderRoute: typeof GovernRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/health': {
@@ -205,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProposalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scripture': {
+      id: '/scripture'
+      path: '/scripture'
+      fullPath: '/scripture'
+      preLoaderRoute: typeof ScriptureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/surfaces': {
       id: '/surfaces'
       path: '/surfaces'
@@ -219,11 +259,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BoundaryRoute: BoundaryRoute,
   CycleRoute: CycleRoute,
+  GovernRoute: GovernRoute,
   HealthRoute: HealthRoute,
   MemoryRoute: MemoryRoute,
   MigrateRoute: MigrateRoute,
   OrchestraRoute: OrchestraRoute,
   ProposalRoute: ProposalRoute,
+  ScriptureRoute: ScriptureRoute,
   SurfacesRoute: SurfacesRoute,
 }
 export const routeTree = rootRouteImport

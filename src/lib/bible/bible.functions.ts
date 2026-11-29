@@ -3,6 +3,7 @@ import { z } from "zod";
 import { answerFromCorpus } from "@/lib/bible/answer";
 import { crossReferences } from "@/lib/bible/catalog";
 import { asWeights, buildIndex, measureStudy, type Hit, type Verse } from "@/lib/bible/rank";
+import { chooseRanker } from "@/lib/govern/decide";
 
 const queryInput = z.object({
   query: z.string().trim().min(2).max(200),
@@ -41,6 +42,7 @@ async function load(): Promise<Loaded> {
 
 export const scriptureStudy = createServerFn({ method: "POST" }).handler(async () => {
   const { study } = await load();
+  const ranker = chooseRanker(study);
   return {
     translation: "World English Bible",
     license: "public-domain",
@@ -53,6 +55,8 @@ export const scriptureStudy = createServerFn({ method: "POST" }).handler(async (
     retrievalHoldout: study.retrievalHoldout,
     changedTokens: study.changedTokens,
     meanAbsDelta: Number(study.meanAbsDelta.toFixed(3)),
+    ranker: ranker.choice,
+    rankerReason: ranker.reason,
     grokWeights: "unchanged",
     productionDeploy: "blocked" as const,
     deployReason:
@@ -68,7 +72,7 @@ export const searchScripture = createServerFn({ method: "POST" })
     links: { to: string; note: string }[];
   }> => {
     const { index, study, greek, hebrew } = await load();
-    const weights = data.adapted === false ? new Map<string, number>() : asWeights(study.weights);
+    const weights = data.adapted === true ? asWeights(study.weights) : new Map<string, number>();
     const answer = answerFromCorpus(index, data.query, weights);
     const top = answer.scripture[0]?.ref;
     const languages: { label: string; text: string }[] = [];
