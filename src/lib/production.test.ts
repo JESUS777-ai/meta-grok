@@ -35,11 +35,13 @@ describe("production stages", () => {
     assert.equal(catalog.listingEqualsGlobalIntegration, false);
     assert.equal(pin.marketplaceSubmitted, false);
     assert.equal(pin.listingEqualsGlobalIntegration, false);
-    if (pin.commit !== "") {
-      assert.match(pin.commit, /^[0-9a-f]{40}$/);
-      const kind = execFileSync("git", ["cat-file", "-t", pin.commit], { encoding: "utf8" }).trim();
-      assert.equal(kind, "commit");
-      execFileSync("git", ["cat-file", "-e", `${pin.commit}:packages/meta-grok-plugin/.grok-plugin/plugin.json`]);
-    }
+    assert.match(pin.commit, /^[0-9a-f]{40}$/);
+    const kind = execFileSync("git", ["cat-file", "-t", pin.commit], { encoding: "utf8" }).trim();
+    assert.equal(kind, "commit");
+    execFileSync("git", ["cat-file", "-e", `${pin.commit}:packages/meta-grok-plugin/.grok-plugin/plugin.json`]);
+    const packagePin = JSON.parse(
+      readFileSync(new URL("../../packages/meta-grok-plugin/PIN.json", import.meta.url), "utf8"),
+    ) as { commit: string };
+    assert.equal(packagePin.commit, pin.commit);
   });
 });

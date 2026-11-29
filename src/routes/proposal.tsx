@@ -6,7 +6,7 @@ import { authorizationNeeds, productionIntegrated, stages } from "@/lib/producti
 
 export const Route = createFileRoute("/proposal")({ component: ProposalPage });
 
-function Spec({ spec }: { spec: typeof chatSpec }) {
+function Spec({ spec }: { spec: typeof chatSpec | typeof buildSpec }) {
   const blocks = [
     ["Benefit", spec.benefits],
     ["Security", spec.security],
