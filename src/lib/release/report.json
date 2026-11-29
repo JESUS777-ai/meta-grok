@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-29T23:20:00.000Z",
+  "responsesStatus": 200,
+  "toolRequested": "quote_scripture",
+  "secondCall": false,
+  "readyForThisApp": true,
+  "grokInstall": "blocked",
+  "limits": [
+    "Publishing this site does not install it inside Grok or change Grok for every user.",
+    "Aramaic has no source file and is not verified.",
+    "The Chinese, Spanish, French, German, and Russian quotations were not compared with a file stored here.",
+    "The English Bible file has a checksum, but it was not downloaded again for this audit.",
+    "The shared memory board can be written by any visitor. Existing rows were left in place.",
+    "The platform supplies the API key. Nothing asks a person to paste one."
+  ]
+}

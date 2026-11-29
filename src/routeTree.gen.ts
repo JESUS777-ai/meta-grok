@@ -19,6 +19,7 @@ import { Route as MemoryRouteImport } from './routes/memory'
 import { Route as MigrateRouteImport } from './routes/migrate'
 import { Route as OrchestraRouteImport } from './routes/orchestra'
 import { Route as ProposalRouteImport } from './routes/proposal'
+import { Route as PublishRouteImport } from './routes/publish'
 import { Route as ScriptureRouteImport } from './routes/scripture'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as SurfacesRouteImport } from './routes/surfaces'
@@ -73,6 +74,11 @@ const ProposalRoute = ProposalRouteImport.update({
   path: '/proposal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PublishRoute = PublishRouteImport.update({
+  id: '/publish',
+  path: '/publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScriptureRoute = ScriptureRouteImport.update({
   id: '/scripture',
   path: '/scripture',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
   '/proposal': typeof ProposalRoute
+  '/publish': typeof PublishRoute
   '/scripture': typeof ScriptureRoute
   '/sources': typeof SourcesRoute
   '/surfaces': typeof SurfacesRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
   '/proposal': typeof ProposalRoute
+  '/publish': typeof PublishRoute
   '/scripture': typeof ScriptureRoute
   '/sources': typeof SourcesRoute
   '/surfaces': typeof SurfacesRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
   '/proposal': typeof ProposalRoute
+  '/publish': typeof PublishRoute
   '/scripture': typeof ScriptureRoute
   '/sources': typeof SourcesRoute
   '/surfaces': typeof SurfacesRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/migrate'
     | '/orchestra'
     | '/proposal'
+    | '/publish'
     | '/scripture'
     | '/sources'
     | '/surfaces'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/migrate'
     | '/orchestra'
     | '/proposal'
+    | '/publish'
     | '/scripture'
     | '/sources'
     | '/surfaces'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/migrate'
     | '/orchestra'
     | '/proposal'
+    | '/publish'
     | '/scripture'
     | '/sources'
     | '/surfaces'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   MigrateRoute: typeof MigrateRoute
   OrchestraRoute: typeof OrchestraRoute
   ProposalRoute: typeof ProposalRoute
+  PublishRoute: typeof PublishRoute
   ScriptureRoute: typeof ScriptureRoute
   SourcesRoute: typeof SourcesRoute
   SurfacesRoute: typeof SurfacesRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProposalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/publish': {
+      id: '/publish'
+      path: '/publish'
+      fullPath: '/publish'
+      preLoaderRoute: typeof PublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scripture': {
       id: '/scripture'
       path: '/scripture'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   MigrateRoute: MigrateRoute,
   OrchestraRoute: OrchestraRoute,
   ProposalRoute: ProposalRoute,
+  PublishRoute: PublishRoute,
   ScriptureRoute: ScriptureRoute,
   SourcesRoute: SourcesRoute,
   SurfacesRoute: SurfacesRoute,

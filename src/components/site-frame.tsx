@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 const LINKS = [
   { to: "/scripture", label: "Scripture" },
   { to: "/sources", label: "Sources" },
+  { to: "/publish", label: "Publish" },
   { to: "/govern", label: "Govern" },
   { to: "/integrate", label: "Integrate" },
   { to: "/migrate", label: "Migrate" },

@@ -139,7 +139,10 @@ async function complete(
     },
     body: JSON.stringify(body),
   });
-  if (!res.ok) return { ok: false, error: `The platform model returned ${res.status}.` };
+  if (!res.ok) {
+    console.error(`[xai] /v1/chat/completions ${res.status}`);
+    return { ok: false, error: `The platform model returned ${res.status}.` };
+  }
   const json = (await res.json()) as {
     choices?: { message?: { content?: string | null; tool_calls?: { id?: string; function?: { name?: string; arguments?: string } }[] } }[];
   };
