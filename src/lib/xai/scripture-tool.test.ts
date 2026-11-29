@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { answerFromCorpus } from "../bible/answer.ts";
+import { originalBeside } from "../bible/original.ts";
 import { buildIndex } from "../bible/rank.ts";
 import { SCRIPTURE_TOOL, scriptureToolOutput } from "./scripture-tool.ts";
 
@@ -37,5 +38,14 @@ describe("scripture tool package", () => {
     assert.equal(answer.scripture.length, 0);
     const loved = answerFromCorpus(index, "loved", new Map());
     assert.equal(loved.scripture.length, 0);
+  });
+
+  it("returns the stored original line for that verse and nothing for another chapter", () => {
+    const greek = [{ verse: 2, text: "ουτος ην εν αρχη προς τον θεον" }];
+    const hebrew = [{ verse: 3, text: "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר" }];
+    assert.match(originalBeside("John 1:2", greek, hebrew)?.text ?? "", /ουτος/);
+    assert.match(originalBeside("Genesis 1:3", greek, hebrew)?.text ?? "", /אוֹר/);
+    assert.equal(originalBeside("John 2:1", greek, hebrew), null);
+    assert.equal(originalBeside("John 1:9", greek, hebrew), null);
   });
 });

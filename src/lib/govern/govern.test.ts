@@ -34,10 +34,21 @@ describe("governance", () => {
       holdoutAfter: 0.7,
       productionCredential: false,
       weakCitationGuarded: true,
+      originalChaptersWired: false,
     });
     assert.equal(plan.find((item) => item.id === "ranker")?.status, "done");
     assert.equal(plan.find((item) => item.id === "weak-citation")?.status, "done");
     assert.equal(plan.find((item) => item.id === "original-languages")?.status, "next");
     assert.equal(plan.find((item) => item.id === "production")?.status, "blocked");
+    const wired = planRoadmap({
+      retrievalHoldout: 1,
+      holdoutAfter: 0.7,
+      productionCredential: false,
+      weakCitationGuarded: true,
+      originalChaptersWired: true,
+    });
+    assert.equal(wired.find((item) => item.id === "original-languages")?.status, "done");
+    assert.equal(wired.find((item) => item.id === "more-original")?.status, "next");
+    assert.equal(wired.find((item) => item.id === "production")?.status, "blocked");
   });
 });

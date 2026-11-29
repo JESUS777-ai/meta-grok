@@ -12,6 +12,7 @@ export function planRoadmap(facts: {
   holdoutAfter: number;
   productionCredential: boolean;
   weakCitationGuarded: boolean;
+  originalChaptersWired: boolean;
 }): RoadmapItem[] {
   const phraseWins = facts.retrievalHoldout >= facts.holdoutAfter;
   const items: RoadmapItem[] = [
@@ -33,9 +34,17 @@ export function planRoadmap(facts: {
     },
     {
       id: "original-languages",
-      title: "Add Greek or Hebrew only from a named public-domain file",
+      title: "Show the stored John 1 Greek and Genesis 1 Hebrew beside the English verse",
+      status: facts.originalChaptersWired ? "done" : "next",
+      reason: facts.originalChaptersWired
+        ? "Those two chapters come from the named files already in this app. A search for John 1 or Genesis 1 shows the matching line."
+        : "The files are present, but search still returns only the first verse of each.",
+    },
+    {
+      id: "more-original",
+      title: "Add another Greek or Hebrew chapter only from a named source file",
       status: "waiting",
-      reason: "John 1:1 and Genesis 1:1 are samples. Inventing the rest would be a false text.",
+      reason: "No other chapter is stored. Writing one from memory would be a false text.",
     },
     {
       id: "production",

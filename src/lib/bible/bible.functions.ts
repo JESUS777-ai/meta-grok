@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { answerFromCorpus } from "@/lib/bible/answer";
+import { originalBeside, type SourceVerse } from "@/lib/bible/original";
 import { crossReferences } from "@/lib/bible/catalog";
 import { asWeights, buildIndex, measureStudy, type Hit, type Verse } from "@/lib/bible/rank";
 import { chooseRanker } from "@/lib/govern/decide";
@@ -14,8 +15,8 @@ const queryInput = z.object({
 type Loaded = {
   index: ReturnType<typeof buildIndex>;
   study: ReturnType<typeof measureStudy>;
-  greek: string;
-  hebrew: string;
+  greek: SourceVerse[];
+  hebrew: SourceVerse[];
 };
 
 let loaded: Loaded | null = null;
@@ -35,8 +36,8 @@ async function load(): Promise<Loaded> {
   loaded = {
     index,
     study: measureStudy(index),
-    greek: greek.verses[0]?.text ?? "",
-    hebrew: hebrew.verses[0]?.text ?? "",
+    greek: greek.verses,
+    hebrew: hebrew.verses,
   };
   return loaded;
 }
@@ -63,6 +64,7 @@ export const scriptureStudy = createServerFn({ method: "POST" }).handler(async (
       holdoutAfter: study.holdoutAfter,
       productionCredential: false,
       weakCitationGuarded: true,
+      originalChaptersWired: true,
     }),
     grokWeights: "unchanged",
     productionDeploy: "blocked" as const,
@@ -82,19 +84,8 @@ export const searchScripture = createServerFn({ method: "POST" })
     const weights = data.adapted === true ? asWeights(study.weights) : new Map<string, number>();
     const answer = answerFromCorpus(index, data.query, weights);
     const top = answer.scripture[0]?.ref;
-    const languages: { label: string; text: string }[] = [];
-    if (top === "John 1:1" && greek) {
-      languages.push({
-        label: "Greek, Textus Receptus (Stephanus 1550), public domain, unaccented. Not the English verse.",
-        text: greek,
-      });
-    }
-    if (top === "Genesis 1:1" && hebrew) {
-      languages.push({
-        label: "Hebrew, Westminster Leningrad Codex. Free to copy with attribution to the Westminster Hebrew Institute. Not the English verse.",
-        text: hebrew,
-      });
-    }
+    const line = originalBeside(top ?? "", greek, hebrew);
+    const languages = line ? [line] : [];
     const links = crossReferences
       .filter((link) => link.from === top)
       .map((link) => ({ to: link.to, note: link.note }));
