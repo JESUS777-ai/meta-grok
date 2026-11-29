@@ -1,0 +1,37 @@
+[
+  {
+    "checkedAt": "2026-11-29T23:15:26.781Z",
+    "files": [
+      {
+        "id": "tr-john-1",
+        "sha256": "cda6d2b1864b5e1d1a40e18aa393e228106cf94b6bf53c80ec627515ed4e3725",
+        "compared": "match",
+        "verified": true
+      },
+      {
+        "id": "tr-john-2",
+        "sha256": "5445b9f50cb0962a54b79356aa019b2dc08900c712cfd88ecc7ab414f08beaac",
+        "compared": "match",
+        "verified": true
+      },
+      {
+        "id": "wlc-gen-1",
+        "sha256": "da1bbe5604639f34132b9d010341cab39716efd1afc1b620a4be01c294e68bd5",
+        "compared": "match",
+        "verified": true
+      },
+      {
+        "id": "wlc-gen-2",
+        "sha256": "36f104413b5b56353f8326fc5241cf6adabd3a1cfd292c9f7b464ae4d7afccfa",
+        "compared": "match",
+        "verified": true
+      },
+      {
+        "id": "web",
+        "sha256": "83c09858b5b6440c6a8f87ab3d0bf56eac1024c7381a6fd5f93d494bd8b7cfdc",
+        "compared": "not-compared",
+        "verified": false
+      }
+    ]
+  }
+]
