@@ -1,0 +1,6 @@
+{
+  "commit": "",
+  "marketplaceSubmitted": false,
+  "listingEqualsGlobalIntegration": false,
+  "note": "The commit field is the local git commit that contains the plugin files. It is not a GitHub marketplace pin. No pull request was opened."
+}

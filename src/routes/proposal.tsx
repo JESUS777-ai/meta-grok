@@ -1,20 +1,62 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
+import { buildSpec, chatSpec, grokSurfaces } from "@/lib/grok-surfaces";
+import pin from "@/lib/plugin-pin.json";
 import { authorizationNeeds, productionIntegrated, stages } from "@/lib/production";
 
 export const Route = createFileRoute("/proposal")({ component: ProposalPage });
+
+function Spec({ spec }: { spec: typeof chatSpec }) {
+  const blocks = [
+    ["Benefit", spec.benefits],
+    ["Security", spec.security],
+    ["Privacy", spec.privacy],
+    ["Measured results", spec.benchmarks],
+    ["Requested rollout", spec.rollout],
+  ] as const;
+  return (
+    <section className="mt-6">
+      <h2 className="font-display text-2xl">{spec.product}</h2>
+      {blocks.map(([label, rows]) => (
+        <div key={label} className="mt-3 border border-line bg-surface p-4">
+          <p className="font-semibold">{label}</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
+            {rows.map((row) => (
+              <li key={row}>{row}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
 
 function ProposalPage() {
   return (
     <SiteFrame>
       <PageTitle
-        kicker="Authorization request"
-        title="Production integration is not complete."
-        lede="The mission is a verified change inside Grok for every user. This page is the request for the missing authority. It is not that change."
+        kicker="Engineering proposal"
+        title="Neither Chat nor Build is integrated."
+        lede="These are separate requests. A Grok Build package is not a Grok.com Chat feature, and neither one is a rollout to every Grok user."
       />
       <p className="border border-line bg-lamp-soft p-4 text-sm">
-        Global rollout verified: {productionIntegrated() ? "yes" : "no"}.
+        Global rollout verified: {productionIntegrated() ? "yes" : "no"}. Marketplace pull request opened: {pin.marketplaceSubmitted ? "yes" : "no"}.
+        Local plugin commit: {pin.commit || "not pinned yet"}.
       </p>
+      <Spec spec={chatSpec} />
+      <Spec spec={buildSpec} />
+      <section className="mt-6">
+        <h2 className="font-display text-2xl">Interfaces</h2>
+        <ul className="mt-3 space-y-3">
+          {grokSurfaces.map((surface) => (
+            <li key={surface.id} className="border border-line bg-surface p-4 text-sm">
+              <p className="font-semibold">{surface.product}. {surface.id}</p>
+              <p className="mt-1 text-muted">{surface.grant}</p>
+              <p className="mt-1">{surface.interface}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="mt-6">
         <h2 className="font-display text-2xl">Where this stands</h2>
         <ul className="mt-3 space-y-3">
@@ -28,19 +70,19 @@ function ProposalPage() {
         </ul>
       </section>
       <section className="mt-6">
-        <h2 className="font-display text-2xl">What xAI would have to grant</h2>
+        <h2 className="font-display text-2xl">Formal request</h2>
         <ul className="mt-3 space-y-3">
           {authorizationNeeds.map((need) => (
-            <li key={need.id} className="border border-line bg-surface p-4">
+            <li key={need.id} className="border border-line bg-surface p-4 text-sm">
               <p className="font-semibold">{need.who}</p>
-              <p className="mt-1 text-sm">{need.interface}</p>
-              <p className="mt-1 text-sm text-muted">Already in hand: {need.have}</p>
+              <p className="mt-1">{need.interface}</p>
+              <p className="mt-1 text-muted">Already in hand: {need.have}</p>
             </li>
           ))}
         </ul>
       </section>
       <p className="mt-6 text-sm">
-        The draft Grok Build plugin is in this project. It was not submitted. Scripture tools that already run locally are on <Link to="/integrate" className="underline">Integrate</Link>.
+        The unsent pull-request text is in the plugin package. The local tool remains on <Link to="/integrate" className="underline">Integrate</Link>.
       </p>
     </SiteFrame>
   );

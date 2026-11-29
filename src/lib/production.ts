@@ -70,7 +70,7 @@ export const authorizationNeeds: AuthorizationNeed[] = [
     id: "marketplace",
     who: "A code owner of github.com/xai-org/plugin-marketplace",
     interface: "A pull request that pins a 40-character commit. CI and code-owner review are required.",
-    have: "A draft plugin under packages/meta-grok-plugin. It was not submitted, and the catalog is for Grok Build, not every grok.com user.",
+    have: "A local plugin package and an unsent pull-request body. No public repository URL, so no marketplace SHA can be pinned. A local commit may be recorded later. A listing would still not be Grok.com Chat.",
   },
 ];
 

@@ -1,6 +1,6 @@
 {
   "name": "meta-grok-scripture",
-  "description": "Draft catalog entry. Not submitted. A remote listing needs a public git URL and a 40-character commit SHA. This package has neither.",
+  "description": "Draft catalog entry. Not submitted. A remote listing needs a public git URL and a 40-character commit SHA. The local commit is recorded separately and is not a marketplace pin.",
   "category": "knowledge",
   "source": {
     "source": "url",
@@ -9,5 +9,6 @@
   },
   "status": "draft",
   "installsInto": "Grok Build, only after a merged marketplace pull request",
-  "doesNotInstallInto": "grok.com for every user"
+  "doesNotInstallInto": "grok.com for every user",
+  "listingEqualsGlobalIntegration": false
 }
