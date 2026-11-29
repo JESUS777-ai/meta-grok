@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 
 export const Route = createFileRoute("/proposal")({ component: ProposalPage });
@@ -35,8 +35,10 @@ function ProposalPage() {
           <h2 className="font-display text-2xl">What this prototype already proves</h2>
           <p className="mt-2">
             A developer can list models, send a capped chat completion, and persist a short note in
-            the calling app. A local policy can reject steps that need production admin. A tiny
-            trainable net can update its own weights without any path to a hosted model.
+            the calling app. A local policy can reject steps that need production admin. Scripture
+            search can return an exact public-domain verse through a function-calling tool. That
+            package is on <Link to="/integrate" className="underline">Integrate</Link>. It is a
+            file an API caller can attach. It is not installed in Grok.
           </p>
         </section>
         <section>

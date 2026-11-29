@@ -14,6 +14,7 @@ import { Route as BoundaryRouteImport } from './routes/boundary'
 import { Route as CycleRouteImport } from './routes/cycle'
 import { Route as GovernRouteImport } from './routes/govern'
 import { Route as HealthRouteImport } from './routes/health'
+import { Route as IntegrateRouteImport } from './routes/integrate'
 import { Route as MemoryRouteImport } from './routes/memory'
 import { Route as MigrateRouteImport } from './routes/migrate'
 import { Route as OrchestraRouteImport } from './routes/orchestra'
@@ -44,6 +45,11 @@ const GovernRoute = GovernRouteImport.update({
 const HealthRoute = HealthRouteImport.update({
   id: '/health',
   path: '/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrateRoute = IntegrateRouteImport.update({
+  id: '/integrate',
+  path: '/integrate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MemoryRoute = MemoryRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/cycle': typeof CycleRoute
   '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
+  '/integrate': typeof IntegrateRoute
   '/memory': typeof MemoryRoute
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/cycle': typeof CycleRoute
   '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
+  '/integrate': typeof IntegrateRoute
   '/memory': typeof MemoryRoute
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/cycle': typeof CycleRoute
   '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
+  '/integrate': typeof IntegrateRoute
   '/memory': typeof MemoryRoute
   '/migrate': typeof MigrateRoute
   '/orchestra': typeof OrchestraRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/govern'
     | '/health'
+    | '/integrate'
     | '/memory'
     | '/migrate'
     | '/orchestra'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/govern'
     | '/health'
+    | '/integrate'
     | '/memory'
     | '/migrate'
     | '/orchestra'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/govern'
     | '/health'
+    | '/integrate'
     | '/memory'
     | '/migrate'
     | '/orchestra'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   CycleRoute: typeof CycleRoute
   GovernRoute: typeof GovernRoute
   HealthRoute: typeof HealthRoute
+  IntegrateRoute: typeof IntegrateRoute
   MemoryRoute: typeof MemoryRoute
   MigrateRoute: typeof MigrateRoute
   OrchestraRoute: typeof OrchestraRoute
@@ -208,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/health'
       fullPath: '/health'
       preLoaderRoute: typeof HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrate': {
+      id: '/integrate'
+      path: '/integrate'
+      fullPath: '/integrate'
+      preLoaderRoute: typeof IntegrateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/memory': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   CycleRoute: CycleRoute,
   GovernRoute: GovernRoute,
   HealthRoute: HealthRoute,
+  IntegrateRoute: IntegrateRoute,
   MemoryRoute: MemoryRoute,
   MigrateRoute: MigrateRoute,
   OrchestraRoute: OrchestraRoute,
