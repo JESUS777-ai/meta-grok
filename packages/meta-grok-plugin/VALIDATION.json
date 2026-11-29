@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "marketplace": "https://github.com/xai-org/plugin-marketplace",
+  "localPathEntry": "pass",
+  "indexIncludesSkill": "scripture",
+  "urlEntryWithoutSha": "fail",
+  "pushed": false,
+  "note": "Checked in a temporary clone. The official catalog was not modified."
+}

@@ -3,6 +3,7 @@ import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { buildSpec, chatSpec, grokSurfaces } from "@/lib/grok-surfaces";
 import pin from "@/lib/plugin-pin.json";
 import { authorizationNeeds, productionIntegrated, stages } from "@/lib/production";
+import { submissionState } from "@/lib/submission-state";
 
 export const Route = createFileRoute("/proposal")({ component: ProposalPage });
 
@@ -43,6 +44,22 @@ function ProposalPage() {
         Global rollout verified: {productionIntegrated() ? "yes" : "no"}. Marketplace pull request opened: {pin.marketplaceSubmitted ? "yes" : "no"}.
         Local plugin commit: {pin.commit || "not pinned yet"}.
       </p>
+      <ul className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+        {(
+          [
+            ["Prepared", submissionState.prepared],
+            ["Submitted", submissionState.submitted],
+            ["Accepted", submissionState.accepted],
+            ["Deployed", submissionState.deployed],
+            ["Globally available", submissionState.globallyAvailable],
+          ] as const
+        ).map(([label, on]) => (
+          <li key={label} className="border border-line bg-surface p-3">
+            <p className="text-muted">{label}</p>
+            <p className="font-semibold">{on ? "Yes" : "No"}</p>
+          </li>
+        ))}
+      </ul>
       <Spec spec={chatSpec} />
       <Spec spec={buildSpec} />
       <section className="mt-6">

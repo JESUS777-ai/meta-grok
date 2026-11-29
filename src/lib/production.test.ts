@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { attachSurface } from "./grok-surfaces.ts";
 import { productionIntegrated, stages } from "./production.ts";
+import { submissionState } from "./submission-state.ts";
 
 describe("production stages", () => {
   it("does not treat the preview or a plugin package as a global rollout", () => {
@@ -43,5 +44,21 @@ describe("production stages", () => {
       readFileSync(new URL("../../packages/meta-grok-plugin/PIN.json", import.meta.url), "utf8"),
     ) as { commit: string };
     assert.equal(packagePin.commit, pin.commit);
+    const states = JSON.parse(
+      readFileSync(new URL("../../packages/meta-grok-plugin/STATES.json", import.meta.url), "utf8"),
+    ) as typeof submissionState;
+    assert.deepEqual(states, submissionState);
+    assert.equal(states.submitted, false);
+    assert.equal(states.accepted, false);
+    assert.equal(states.deployed, false);
+    assert.equal(states.globallyAvailable, false);
+    const validation = JSON.parse(
+      readFileSync(new URL("../../packages/meta-grok-plugin/VALIDATION.json", import.meta.url), "utf8"),
+    ) as { pushed: boolean; localPathEntry: string; urlEntryWithoutSha: string };
+    assert.equal(validation.pushed, false);
+    assert.equal(validation.localPathEntry, "pass");
+    assert.equal(validation.urlEntryWithoutSha, "fail");
+    const readme = readFileSync(new URL("../../packages/meta-grok-plugin/README.md", import.meta.url), "utf8");
+    assert.match(readme, /not listed/);
   });
 });
