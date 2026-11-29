@@ -23,4 +23,19 @@ describe("scripture tool package", () => {
     assert.equal(parsed.verses[0]?.ref, "John 3:16");
     assert.match(parsed.verses[0]?.text ?? "", /only born Son/);
   });
+
+  it("does not cite a verse that shares only one word", () => {
+    const index = buildIndex([
+      {
+        book: "John",
+        chapter: 3,
+        verse: 16,
+        text: "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.",
+      },
+    ]);
+    const answer = answerFromCorpus(index, "xylophone market", new Map());
+    assert.equal(answer.scripture.length, 0);
+    const loved = answerFromCorpus(index, "loved", new Map());
+    assert.equal(loved.scripture.length, 0);
+  });
 });

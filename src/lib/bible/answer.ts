@@ -1,10 +1,27 @@
 import { INVITATION, REFUSAL, STUDY_NOTE } from "./catalog.ts";
-import { rankQuery, type Hit, type Index } from "./rank.ts";
+import { rankQuery, tokens, type Hit, type Index } from "./rank.ts";
 
 const PRIVATE = /god (told|tell|said to) me|word for me personally|prophecy for me/i;
 
 export function asksForPrivateRevelation(query: string): boolean {
   return PRIVATE.test(query);
+}
+
+export function supportedHits(query: string, hits: Hit[]): Hit[] {
+  const queryTokens = new Set(tokens(query));
+  const needle = query
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return hits.filter((hit) => {
+    let shared = 0;
+    for (const token of new Set(tokens(hit.text))) {
+      if (queryTokens.has(token)) shared += 1;
+    }
+    if (shared >= 2) return true;
+    return needle.length >= 10 && hit.text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").includes(needle);
+  });
 }
 
 export type ScriptureAnswer = {
@@ -22,7 +39,7 @@ export function answerFromCorpus(
   if (asksForPrivateRevelation(query)) {
     return { refused: true, scripture: [], note: REFUSAL, invitation: null };
   }
-  const scripture = rankQuery(index, query, weights, 3).filter((hit) => hit.score > 0);
+  const scripture = supportedHits(query, rankQuery(index, query, weights, 3)).filter((hit) => hit.score > 0);
   return {
     refused: false,
     scripture,

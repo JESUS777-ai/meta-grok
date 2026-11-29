@@ -4,6 +4,7 @@ import { answerFromCorpus } from "@/lib/bible/answer";
 import { crossReferences } from "@/lib/bible/catalog";
 import { asWeights, buildIndex, measureStudy, type Hit, type Verse } from "@/lib/bible/rank";
 import { chooseRanker } from "@/lib/govern/decide";
+import { planRoadmap } from "@/lib/govern/roadmap";
 
 const queryInput = z.object({
   query: z.string().trim().min(2).max(200),
@@ -57,6 +58,12 @@ export const scriptureStudy = createServerFn({ method: "POST" }).handler(async (
     meanAbsDelta: Number(study.meanAbsDelta.toFixed(3)),
     ranker: ranker.choice,
     rankerReason: ranker.reason,
+    roadmap: planRoadmap({
+      retrievalHoldout: study.retrievalHoldout,
+      holdoutAfter: study.holdoutAfter,
+      productionCredential: false,
+      weakCitationGuarded: true,
+    }),
     grokWeights: "unchanged",
     productionDeploy: "blocked" as const,
     deployReason:

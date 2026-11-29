@@ -26,6 +26,18 @@ function GovernPage() {
         <p className="mt-2">{study.rankerReason}</p>
         <p className="mt-2 text-sm text-muted">Default ranker: {study.ranker}. Rollback: turn word weights on for one search. Grok’s weights stay {study.grokWeights}.</p>
       </section>
+      <section className="mt-6">
+        <h2 className="font-display text-2xl">Roadmap chosen from the measurements</h2>
+        <ul className="mt-3 space-y-3">
+          {study.roadmap.map((item) => (
+            <li key={item.id} className="border border-line bg-surface p-4">
+              <p className="text-sm text-muted">{item.status}</p>
+              <p className="font-semibold">{item.title}</p>
+              <p className="mt-1 text-sm">{item.reason}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <form
         className="mt-6 space-y-3"
         onSubmit={(event) => {
