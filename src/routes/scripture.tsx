@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { searchScripture, scriptureStudy } from "@/lib/bible/bible.functions";
+import { CORRECTION_KEY, correctionError } from "@/lib/corrections";
 
 export const Route = createFileRoute("/scripture")({
   loader: () => scriptureStudy(),
@@ -112,10 +113,60 @@ function ResultView({ result }: { result: SearchResult }) {
         </p>
       ))}
       <p className="text-sm">{answer.note}</p>
+      <CorrectionNote refs={answer.scripture.map((hit) => hit.ref)} />
       {answer.invitation ? (
         <p className="border border-line p-4 text-sm">Voluntary invitation, not Scripture: {answer.invitation}</p>
       ) : null}
     </section>
+  );
+}
+
+function CorrectionNote({ refs }: { refs: string[] }) {
+  const [note, setNote] = useState("");
+  const [message, setMessage] = useState<string | null>(null);
+
+  function save() {
+    const error = correctionError(note);
+    if (error) {
+      setMessage(error);
+      return;
+    }
+    const prior = window.localStorage.getItem(CORRECTION_KEY);
+    let rows: unknown[] = [];
+    try {
+      rows = prior ? (JSON.parse(prior) as unknown[]) : [];
+      if (!Array.isArray(rows)) rows = [];
+    } catch {
+      rows = [];
+    }
+    rows.push({ refs, note: note.trim(), at: new Date().toISOString() });
+    window.localStorage.setItem(CORRECTION_KEY, JSON.stringify(rows.slice(-20)));
+    setNote("");
+    setMessage("Saved in this browser only. It was not sent to the server, the shared board, or Grok.");
+  }
+
+  return (
+    <form
+      className="space-y-2 border border-line p-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        save();
+      }}
+    >
+      <label className="block text-sm">
+        Report an incorrect quotation
+        <textarea
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
+          className="mt-1 w-full border border-line bg-surface px-3 py-3"
+          rows={3}
+        />
+      </label>
+      <button type="submit" className="inline-flex min-h-11 items-center border border-line bg-surface px-4">
+        Save on this device
+      </button>
+      {message ? <p className="text-sm text-muted">{message}</p> : null}
+    </form>
   );
 }
 
