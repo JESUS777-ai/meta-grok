@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 const LINKS = [
+  { to: "/dedication", label: "Dedication" },
   { to: "/scripture", label: "Scripture" },
   { to: "/sources", label: "Sources" },
   { to: "/publish", label: "Publish" },

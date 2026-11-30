@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccessRouteImport } from './routes/access'
 import { Route as BoundaryRouteImport } from './routes/boundary'
 import { Route as CycleRouteImport } from './routes/cycle'
+import { Route as DedicationRouteImport } from './routes/dedication'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as GovernRouteImport } from './routes/govern'
 import { Route as HealthRouteImport } from './routes/health'
@@ -44,6 +45,11 @@ const BoundaryRoute = BoundaryRouteImport.update({
 const CycleRoute = CycleRouteImport.update({
   id: '/cycle',
   path: '/cycle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DedicationRoute = DedicationRouteImport.update({
+  id: '/dedication',
+  path: '/dedication',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EcosystemRoute = EcosystemRouteImport.update({
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/access': typeof AccessRoute
   '/boundary': typeof BoundaryRoute
   '/cycle': typeof CycleRoute
+  '/dedication': typeof DedicationRoute
   '/ecosystem': typeof EcosystemRoute
   '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/access': typeof AccessRoute
   '/boundary': typeof BoundaryRoute
   '/cycle': typeof CycleRoute
+  '/dedication': typeof DedicationRoute
   '/ecosystem': typeof EcosystemRoute
   '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/access': typeof AccessRoute
   '/boundary': typeof BoundaryRoute
   '/cycle': typeof CycleRoute
+  '/dedication': typeof DedicationRoute
   '/ecosystem': typeof EcosystemRoute
   '/govern': typeof GovernRoute
   '/health': typeof HealthRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/access'
     | '/boundary'
     | '/cycle'
+    | '/dedication'
     | '/ecosystem'
     | '/govern'
     | '/health'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/access'
     | '/boundary'
     | '/cycle'
+    | '/dedication'
     | '/ecosystem'
     | '/govern'
     | '/health'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/access'
     | '/boundary'
     | '/cycle'
+    | '/dedication'
     | '/ecosystem'
     | '/govern'
     | '/health'
@@ -224,6 +236,7 @@ export interface RootRouteChildren {
   AccessRoute: typeof AccessRoute
   BoundaryRoute: typeof BoundaryRoute
   CycleRoute: typeof CycleRoute
+  DedicationRoute: typeof DedicationRoute
   EcosystemRoute: typeof EcosystemRoute
   GovernRoute: typeof GovernRoute
   HealthRoute: typeof HealthRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/cycle'
       fullPath: '/cycle'
       preLoaderRoute: typeof CycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dedication': {
+      id: '/dedication'
+      path: '/dedication'
+      fullPath: '/dedication'
+      preLoaderRoute: typeof DedicationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ecosystem': {
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccessRoute: AccessRoute,
   BoundaryRoute: BoundaryRoute,
   CycleRoute: CycleRoute,
+  DedicationRoute: DedicationRoute,
   EcosystemRoute: EcosystemRoute,
   GovernRoute: GovernRoute,
   HealthRoute: HealthRoute,

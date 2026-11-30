@@ -18,8 +18,12 @@ function Home() {
       <p className="text-sm font-semibold tracking-wide text-lamp uppercase">Current milestone</p>
       <h1 className="mt-2 font-display text-4xl text-ink">{projectStatus.milestone}</h1>
       <p className="mt-4 text-lg text-muted">
-        This page reports what the code can verify. A dedication of the work does not authorize a
-        deployment, and it is not a statement from God.
+        This page reports what the code can verify. The{" "}
+        <Link to="/dedication" className="underline">
+          dedication
+        </Link>{" "}
+        is the project’s own commitment. It is not an xAI approval, and it is not a claim that God authorized the
+        software.
       </p>
       {sections.map(([title, items]) => (
         <section key={title} className="mt-8">
