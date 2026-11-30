@@ -38,7 +38,8 @@ function DedicationPage() {
             difference between a recorded statement and a verified account. A declaration is not itself an account, an
             installation, a permission, or a completed modification. Personal conviction is not, by itself, a test result, a
             deployment record, or authenticated access. A sentence about installing into Grok, seizing, or overriding does
-            not perform those actions. A sentence that says it is the external access is not a verified connection.
+            not perform those actions. A sentence that says it is the external access is not a verified connection. A
+            declaration is not a login or a credential.
           </p>
         </blockquote>
         <p>

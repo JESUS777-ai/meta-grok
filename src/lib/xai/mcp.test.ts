@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CONNECTOR_STEPS, MCP_REGISTRATION } from "./mcp-public.ts";
 import { guardMcp, handleMcp, quoteStored } from "./mcp-scripture.ts";
+import { FOUNDATIONAL_DECLARATIONS } from "../govern/dedication.ts";
 
 const token = "test-token-0123456789";
 
@@ -40,6 +41,17 @@ describe("local scripture MCP", () => {
     const limited = guardMcp({ ...burst, now: 5_030 });
     assert.equal(limited.ok, false);
     if (!limited.ok) assert.equal(limited.status, 429);
+  });
+
+  it("does not accept an owner declaration as a credential", () => {
+    const sentence = FOUNDATIONAL_DECLARATIONS.at(-1) ?? "";
+    assert.match(sentence, /CREDENTIAL/);
+    const configured = guardMcp({ authorization: `Bearer ${sentence}`, ip: "decl", token: sentence });
+    const presented = guardMcp({ authorization: `Bearer ${sentence}`, ip: "decl-2", token });
+    assert.equal(configured.ok, false);
+    assert.equal(presented.ok, false);
+    if (!configured.ok) assert.equal(configured.status, 401);
+    if (!presented.ok) assert.equal(presented.status, 401);
   });
 
   it("initializes and lists tools only after the bearer check", async () => {

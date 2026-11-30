@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { answerFromCorpus } from "../bible/answer.ts";
 import { buildIndex } from "../bible/rank.ts";
 import webCorpus from "../bible/web.json" with { type: "json" };
+import { FOUNDATIONAL_DECLARATIONS, OWNER_DECLARATIONS } from "../govern/dedication.ts";
 import { SCRIPTURE_TOOL, scriptureToolOutput } from "./scripture-tool.ts";
 
 export { CONNECTOR_STEPS, MCP_REGISTRATION } from "./mcp-public.ts";
@@ -9,6 +10,11 @@ export { CONNECTOR_STEPS, MCP_REGISTRATION } from "./mcp-public.ts";
 const WINDOW_MS = 60_000;
 const LIMIT = 30;
 const hits = new Map<string, number[]>();
+const recordedDeclarations = new Set<string>([...OWNER_DECLARATIONS, ...FOUNDATIONAL_DECLARATIONS]);
+
+function isDeclaration(value: string): boolean {
+  return recordedDeclarations.has(value.trim());
+}
 
 function bearer(header: string | null): string | null {
   if (!header) return null;
@@ -40,9 +46,13 @@ export function guardMcp(input: {
   recent.push(now);
   hits.set(key, recent);
   const expected = input.token?.trim() ?? "";
-  if (expected.length < 16) return { ok: false, status: 401, message: "The connector token is not configured." };
+  if (expected.length < 16 || isDeclaration(expected)) {
+    return { ok: false, status: 401, message: "The connector token is not configured." };
+  }
   const presented = bearer(input.authorization);
-  if (!presented || !sameSecret(presented, expected)) return { ok: false, status: 401, message: "Unauthorized." };
+  if (!presented || isDeclaration(presented) || !sameSecret(presented, expected)) {
+    return { ok: false, status: 401, message: "Unauthorized." };
+  }
   return { ok: true };
 }
 
