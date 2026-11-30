@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
-import { DEDICATION_TO, OWNER_DECLARATION, PRINCIPLES } from "@/lib/govern/dedication";
+import { DEDICATION_TO, OWNER_DECLARATIONS, PRINCIPLES } from "@/lib/govern/dedication";
 
 export const Route = createFileRoute("/dedication")({ component: DedicationPage });
 
@@ -14,15 +14,20 @@ function DedicationPage() {
       />
       <article className="space-y-4 text-lg">
         <p>Meta-Grok is dedicated to the Creator.</p>
-        <blockquote className="border-l-4 border-lamp pl-4">
-          <p>{OWNER_DECLARATION}</p>
-          <p className="mt-2 text-sm text-muted">Elohim Yahweh. Yahweh Elohim. Yeshua HaMashiach.</p>
-          <p className="mt-2 text-sm text-muted">Provided by the project owner. Recorded, not verified as divine speech.</p>
+        <blockquote className="space-y-4 border-l-4 border-lamp pl-4">
+          {OWNER_DECLARATIONS.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <p className="text-sm text-muted">Yahweh Elohim. Yeshua HaMashiach.</p>
+          <p className="text-sm text-muted">
+            Provided by the project owner. Preserved as the owner’s words, not verified as divine speech, and not
+            authorization to access or control an external system.
+          </p>
         </blockquote>
         <p>
-          That declaration does not authorize this software to seize a system, bypass authentication, or override another
-          person’s consent. The project does not claim divine revelation, divine authority, or direct communication with
-          the Creator.
+          That declaration does not authorize this software to seize a system, bypass authentication, enter xAI
+          infrastructure, or override another person’s consent. The project does not claim divine revelation, divine
+          authority, or direct communication with the Creator.
         </p>
         <p>Its guiding principles are:</p>
         <ol className="list-decimal space-y-2 pl-6">

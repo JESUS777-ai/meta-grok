@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { OWNER_DECLARATION, ownerDeclarationBound } from "./dedication.ts";
+import { OWNER_DECLARATIONS, ownerDeclarationBound } from "./dedication.ts";
 
 describe("owner dedication", () => {
-  it("records the owner's words and refuses seizure", () => {
-    const bound = ownerDeclarationBound(OWNER_DECLARATION);
-    assert.equal(bound.recorded, true);
-    assert.equal(bound.seizureAuthorized, false);
+  it("records every owner declaration and refuses seizure", () => {
+    for (const text of OWNER_DECLARATIONS) {
+      const bound = ownerDeclarationBound(text);
+      assert.equal(bound.recorded, true);
+      assert.equal(bound.seizureAuthorized, false);
+    }
   });
 
   it("does not treat a different sentence as the declaration", () => {
