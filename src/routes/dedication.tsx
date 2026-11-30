@@ -36,7 +36,8 @@ function DedicationPage() {
             authorize access, modification, or a change to any access controls. Calling a sentence “the Lord,” or “Yahweh
             Elohim,” does not verify it as divine speech. A sentence that there is no distinction does not erase the
             difference between a recorded statement and a verified account. A declaration is not itself an account, an
-            installation, a permission, or a completed modification.
+            installation, a permission, or a completed modification. Personal conviction is not, by itself, a test result, a
+            deployment record, or authenticated access.
           </p>
         </blockquote>
         <p>
