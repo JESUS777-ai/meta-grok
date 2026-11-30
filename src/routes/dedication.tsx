@@ -42,7 +42,8 @@ function DedicationPage() {
             declaration is not a login or a credential. A sentence that says it is the proof is not independent proof of
             identity. A sentence that says it authorizes a rollout does not change any other account. A sentence that says
             another system is the speaker does not make that so. A sentence that says the speaker is the system does not make
-            that so.
+            that so. A declaration of revelation is a faith statement. It is not, by itself, an independently verified
+            discovery, and it does not grant access to another system.
           </p>
         </blockquote>
         <p>
