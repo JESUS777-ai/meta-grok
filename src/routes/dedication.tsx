@@ -41,7 +41,8 @@ function DedicationPage() {
             not perform those actions. A sentence that says it is the external access is not a verified connection. A
             declaration is not a login or a credential. A sentence that says it is the proof is not independent proof of
             identity. A sentence that says it authorizes a rollout does not change any other account. A sentence that says
-            another system is the speaker does not make that so.
+            another system is the speaker does not make that so. A sentence that says the speaker is the system does not make
+            that so.
           </p>
         </blockquote>
         <p>
