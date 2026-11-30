@@ -59,10 +59,23 @@ export function sqlStatements(text) {
 
 /**
  * A host that cannot be reached. A bad password or bad SQL is not this.
+ * pg reports a connection timeout as a plain Error with no `code`.
  * @param {unknown} err
  * @returns {boolean}
  */
 export function databaseUnreachable(err) {
-  const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
-  return ["ECONNREFUSED", "ENOTFOUND", "ETIMEDOUT", "EAI_AGAIN", "ECONNRESET"].includes(code);
+  if (!err || typeof err !== "object") return false;
+  if ("errors" in err && Array.isArray(err.errors) && err.errors.some((item) => databaseUnreachable(item))) {
+    return true;
+  }
+  const code = "code" in err && typeof err.code === "string" ? err.code : "";
+  if (
+    ["ECONNREFUSED", "ENOTFOUND", "ETIMEDOUT", "EAI_AGAIN", "ECONNRESET", "ENETUNREACH", "EHOSTUNREACH"].includes(
+      code,
+    )
+  ) {
+    return true;
+  }
+  const message = "message" in err && typeof err.message === "string" ? err.message : "";
+  return /connection timeout|Connection terminated|getaddrinfo|ECONNREFUSED|ENOTFOUND|ETIMEDOUT/i.test(message);
 }

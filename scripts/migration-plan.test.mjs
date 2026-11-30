@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { isMigrationFile, migrationName, pendingMigrations } from "./migration-plan.mjs";
+import { databaseUnreachable, isMigrationFile, migrationName, pendingMigrations, sqlStatements } from "./migration-plan.mjs";
 import { projectRoot } from "./with-app-env.mjs";
 
 const AUTH_MIGRATION = "0001_auth.sql";
@@ -95,8 +95,6 @@ test("the copy check reads both files and catches an edit", () => {
   assert.notEqual(drifted.copy, drifted.source);
 });
 
-import { databaseUnreachable, sqlStatements } from "./migration-plan.mjs";
-
 test("splits a migration file into statements", () => {
   const parts = sqlStatements("create table t (id int);\ninsert into t values (1);\n");
   assert.deepEqual(parts, ["create table t (id int)", "insert into t values (1)"]);
@@ -105,4 +103,6 @@ test("splits a migration file into statements", () => {
 test("treats a refused connection as unreachable and a bad query as not", () => {
   assert.equal(databaseUnreachable({ code: "ECONNREFUSED" }), true);
   assert.equal(databaseUnreachable({ code: "28P01" }), false);
+  assert.equal(databaseUnreachable(new Error("Connection terminated due to connection timeout")), true);
+  assert.equal(databaseUnreachable(new Error("syntax error at or near \"create\"")), false);
 });
