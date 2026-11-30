@@ -1,0 +1,13 @@
+{
+  "commit": "d9c81d33f1d732d3a12f366fe13ddd334b90f86f",
+  "recordedFrom": "npm test on that commit, before this documentation commit",
+  "scriptTests": { "pass": 198, "fail": 0 },
+  "projectTests": { "pass": 102, "fail": 0 },
+  "typecheck": "passed on this commit before the documentation was added",
+  "productionBuild": "passed on this commit before the documentation was added",
+  "claims": {
+    "marketplaceSubmitted": false,
+    "grokProductionIntegrated": false,
+    "mcpPublicHost": false
+  }
+}
