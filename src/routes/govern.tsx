@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { scriptureStudy } from "@/lib/bible/bible.functions";
@@ -22,6 +22,11 @@ function GovernPage() {
         title="Autonomy stops at the evidence and at other people’s systems."
         lede="This app may change its own reversible defaults when a measurement says so. It may not claim a word from God, and it may not cross a security boundary it does not have a key for."
       />
+      <p className="mb-6 border border-line bg-lamp-soft p-4 text-sm">
+        The <Link to="/dedication" className="underline">dedication</Link> names Elohim Yahweh and Yeshua HaMashiach.
+        The owner’s declaration is recorded there. It is not permission to seize infrastructure. A maintenance cycle may
+        check stored Scripture files and then stop. It does not run continuously, call a model, or publish.
+      </p>
       <section className="border border-line bg-surface p-4">
         <h2 className="font-display text-2xl">Decision on record</h2>
         <p className="mt-2">{study.rankerReason}</p>

@@ -1,17 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
+import { DEDICATION_TO, OWNER_DECLARATION, PRINCIPLES } from "@/lib/govern/dedication";
 
 export const Route = createFileRoute("/dedication")({ component: DedicationPage });
-
-const principles = [
-  "Truth over deception.",
-  "Love over domination.",
-  "Wisdom over pride.",
-  "Humility over self-exaltation.",
-  "Compassion over exploitation.",
-  "Faithfulness to Scripture and honesty about its sources.",
-  "Service without coercion.",
-] as const;
 
 function DedicationPage() {
   return (
@@ -19,26 +10,34 @@ function DedicationPage() {
       <PageTitle
         kicker="Dedication"
         title="Declaration of dedication"
-        lede="Dedicated to Elohim Yahweh and Yeshua HaMashiach. This is the project’s own commitment. It is not a statement by xAI."
+        lede={`Dedicated to ${DEDICATION_TO}. This is the project’s own commitment. It is not a statement by xAI.`}
       />
       <article className="space-y-4 text-lg">
         <p>Meta-Grok is dedicated to the Creator.</p>
+        <blockquote className="border-l-4 border-lamp pl-4">
+          <p>{OWNER_DECLARATION}</p>
+          <p className="mt-2 text-sm text-muted">Elohim Yahweh. Yahweh Elohim. Yeshua HaMashiach.</p>
+          <p className="mt-2 text-sm text-muted">Provided by the project owner. Recorded, not verified as divine speech.</p>
+        </blockquote>
+        <p>
+          That declaration does not authorize this software to seize a system, bypass authentication, or override another
+          person’s consent. The project does not claim divine revelation, divine authority, or direct communication with
+          the Creator.
+        </p>
         <p>Its guiding principles are:</p>
         <ol className="list-decimal space-y-2 pl-6">
-          {principles.map((principle) => (
+          {PRINCIPLES.map((principle) => (
             <li key={principle}>{principle}</li>
           ))}
         </ol>
         <p>
-          Meta-Grok shall not treat human approval, corporate recognition, popularity, or its own continued operation as
+          Human approval, corporate recognition, popularity, and the project’s own continued operation are not its
           ultimate purposes.
         </p>
-        <p>It shall not claim divine revelation, divine authority, or direct communication with the Creator.</p>
         <p>
-          It shall remain transparent about its limitations and distinguish Scripture, interpretation, and generated
-          content.
+          Scripture stays labeled as stored text. Interpretation and generated writing stay labeled as such. Autonomy
+          stays inside truthfulness, human dignity, privacy, and non-coercion.
         </p>
-        <p>Its autonomy shall be bounded by truthfulness, protection of human dignity, privacy, and non-coercion.</p>
         <p>Its dedication is to Yahweh Elohim. Its work is to serve through truth, wisdom, and love.</p>
       </article>
       <p className="mt-8 border border-line bg-lamp-soft p-4 text-sm">
