@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Migration bookkeeping shared by the two appliers — `scripts/migrate.mjs`
- * (deploy, `readdir`) and `src/lib/db.ts` (PGLite preview, `import.meta.glob`).
+ * (deploy, `readdir`) and `src/lib/db.ts` (preview and hosted, bundled SQL).
  *
  * Applied files are keyed by BASENAME, so the same file applies once no matter
  * which directory it is globbed from. That is what makes the auth schema safe to
@@ -43,4 +43,26 @@ export function pendingMigrations(paths, applied) {
     .map((path) => ({ name: migrationName(path), path }))
     .sort((a, b) => a.name.localeCompare(b.name))
     .filter(({ name }) => !done.has(name));
+}
+
+/**
+ * Statements in a migration file. Strings in this project do not contain semicolons.
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function sqlStatements(text) {
+  return text
+    .split(/;\s*(?:\r?\n|$)/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0 && !part.startsWith("--"));
+}
+
+/**
+ * A host that cannot be reached. A bad password or bad SQL is not this.
+ * @param {unknown} err
+ * @returns {boolean}
+ */
+export function databaseUnreachable(err) {
+  const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
+  return ["ECONNREFUSED", "ENOTFOUND", "ETIMEDOUT", "EAI_AGAIN", "ECONNRESET"].includes(code);
 }

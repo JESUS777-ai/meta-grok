@@ -94,3 +94,15 @@ test("the copy check reads both files and catches an edit", () => {
   const drifted = authSchemaCopy(root);
   assert.notEqual(drifted.copy, drifted.source);
 });
+
+import { databaseUnreachable, sqlStatements } from "./migration-plan.mjs";
+
+test("splits a migration file into statements", () => {
+  const parts = sqlStatements("create table t (id int);\ninsert into t values (1);\n");
+  assert.deepEqual(parts, ["create table t (id int)", "insert into t values (1)"]);
+});
+
+test("treats a refused connection as unreachable and a bad query as not", () => {
+  assert.equal(databaseUnreachable({ code: "ECONNREFUSED" }), true);
+  assert.equal(databaseUnreachable({ code: "28P01" }), false);
+});
