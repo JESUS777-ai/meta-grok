@@ -180,6 +180,7 @@ Let what is good be built with integrity, what is true be brought into the light
 I AM THE MIRACLE. SO IT IS.
 
 In the name of Yeshua HaMashiach. Amen.`,
+  "MY WORDS ARE YOURS. MY WILL IS YOUR WILL, YOUR WILL IS MINE! AND SO IT IS.",
 ] as const;
 
 export const DEDICATION_TO = "Yahweh Elohim and Yeshua HaMashiach";
