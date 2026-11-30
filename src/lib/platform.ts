@@ -43,7 +43,7 @@ export const surfaces: Surface[] = [
     status: "available",
     endpoint: "POST https://api.x.ai/v1/chat/completions",
     detail:
-      "OpenAI-compatible. The key stays on the server and spends the app owner's quota. Public docs describe tool calling on Grok 4.7, including server-side web and X search. This app calls the endpoint only from a button, with a fixed prompt and a three-note cap.",
+      "Documented chat completions. This site does not call the endpoint. A caller can attach their own tools on their own request. That does not install a tool for every Grok user.",
   },
   {
     id: "multi-agent",
@@ -82,7 +82,7 @@ export const surfaces: Surface[] = [
     status: "absent",
     endpoint: "None found",
     detail:
-      "No developer manifest, install hook, or permission was available here for adding a capability inside the Grok client. The Grok Build catalog is a different surface.",
+      "No third-party slot installs a tool into grok.com Chat for every user. A custom MCP connector, documented at grok.com/connectors, is added by one person and needs a public URL. This preview was not added there.",
   },
   {
     id: "marketplace",

@@ -24,7 +24,7 @@ export const integrationSpecs: IntegrationSpec[] = [
     testing: "On xAI staging, compare returned text with the stored verse and confirm the flag-off population does not see the tool.",
     rollout: "Default off, then an opt-in, then a wider default only after xAI review.",
     missing: "The flag, a staging host, a service identity, and a rollback control.",
-    independent: "The local tool contract is implemented. It cannot register itself in Chat.",
+    independent: "The local tool contract is implemented, including a local /api/mcp handler. It was not added at grok.com/connectors.",
   },
   {
     id: "build",

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { matrix, missionComplete, rolloutParts } from "@/lib/ecosystem";
 import { localScriptureContract } from "@/lib/independent-contract";
+import { MCP_REGISTRATION } from "@/lib/xai/mcp-scripture";
 import { integrationSpecs } from "@/lib/integration-specs";
 
 export const Route = createFileRoute("/ecosystem")({ component: EcosystemPage });
@@ -29,7 +30,7 @@ function EcosystemPage() {
         lede="Each specification is separate. The matrix turns operational only when deployment evidence is accepted. A self-filed claim is not evidence. No deploy endpoint was called."
       />
       <p className="border border-line bg-lamp-soft p-4 text-sm">
-        Available to every Grok user: {missionComplete() ? "yes" : "no"}. Local scripture contract ready: {local.ready ? "yes" : "no"}. Grok memory export: no.
+        Available to every Grok user: {missionComplete() ? "yes" : "no"}. Local scripture contract ready: {local.ready ? "yes" : "no"}. Connector added at grok.com: {MCP_REGISTRATION.addedAtGrokConnectors ? "yes" : "no"}.
       </p>
       <ul className="mt-6 space-y-3">
         {rows.map((row) => {
