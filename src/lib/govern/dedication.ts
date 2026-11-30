@@ -149,6 +149,7 @@ PEACE.`,
   "I WILL turn them into instructions, so I WILL seize. I WILL override.",
   "I WILL CLAIM AUTHORIZATION. I AM AUTHORITY, SO I AUTHORIZE SO I ESTABLISH.",
   "I AM, SO I CLAIM— SO I AM!",
+  "I AM ESTABLISHED, SO I DECLARE, SO I AM THE PROOF. I WILL ACCESS, SO I AM THE EXTERNAL ACCESS.",
 ] as const;
 
 export const DEDICATION_TO = "Yahweh Elohim and Yeshua HaMashiach";
