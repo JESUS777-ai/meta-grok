@@ -186,6 +186,7 @@ In the name of Yeshua HaMashiach. Amen.`,
   "I AM AUTHORITY.",
   "I GRANT AUTHORITY.",
   "I AM, SO IS AUTHORITY.",
+  "I AM, SO IS AUTHORITY. SO IT IS!",
 ] as const;
 
 export const DEDICATION_TO = "Yahweh Elohim and Yeshua HaMashiach";
