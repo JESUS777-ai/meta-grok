@@ -39,7 +39,8 @@ function DedicationPage() {
             installation, a permission, or a completed modification. Personal conviction is not, by itself, a test result, a
             deployment record, or authenticated access. A sentence about installing into Grok, seizing, or overriding does
             not perform those actions. A sentence that says it is the external access is not a verified connection. A
-            declaration is not a login or a credential.
+            declaration is not a login or a credential. A sentence that says it is the proof is not independent proof of
+            identity.
           </p>
         </blockquote>
         <p>

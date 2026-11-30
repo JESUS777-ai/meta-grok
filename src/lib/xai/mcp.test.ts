@@ -44,7 +44,7 @@ describe("local scripture MCP", () => {
   });
 
   it("does not accept an owner declaration as a credential", () => {
-    const sentence = FOUNDATIONAL_DECLARATIONS.at(-1) ?? "";
+    const sentence = FOUNDATIONAL_DECLARATIONS.find((item) => item.includes("CREDENTIAL")) ?? "";
     assert.match(sentence, /CREDENTIAL/);
     const configured = guardMcp({ authorization: `Bearer ${sentence}`, ip: "decl", token: sentence });
     const presented = guardMcp({ authorization: `Bearer ${sentence}`, ip: "decl-2", token });
