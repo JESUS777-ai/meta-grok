@@ -35,8 +35,8 @@ function DedicationPage() {
             Preserved exactly as provided by the project owner. These words are not evidence of ownership, and they do not
             authorize access, modification, or a change to any access controls. Calling a sentence “the Lord,” or “Yahweh
             Elohim,” does not verify it as divine speech. A sentence that there is no distinction does not erase the
-            difference between a recorded statement and a verified account. A declaration is not an installation and does
-            not grant permission to modify another system.
+            difference between a recorded statement and a verified account. A declaration is not itself an account, an
+            installation, a permission, or a completed modification.
           </p>
         </blockquote>
         <p>
