@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { NOTE_KEY, OBSERVED_AT, OBSERVED_MODEL_IDS } from "@/lib/platform";
+import { OBSERVED_AT, OBSERVED_MODEL_IDS } from "@/lib/platform";
 
 const againInput = z.object({ again: z.boolean().optional() });
 
@@ -20,25 +20,9 @@ export const listModels = createServerFn({ method: "POST" }).handler(
 
 export const requestPlatformNote = createServerFn({ method: "POST" })
   .validator((input: unknown) => againInput.parse(input ?? {}))
-  .handler(
-    async ({
-      data,
-    }): Promise<
-      | { ok: true; text: string; revision: number; cached: boolean; capped: boolean }
-      | { ok: false; error: string }
-    > => {
-      const { getSql } = await import("@/lib/db");
-      const sql = await getSql();
-      const existing = await sql<{ value: string; revision: number }>`
-        select value, revision from memory_cells where cell_key = ${NOTE_KEY}
-      `;
-      const prior = existing[0];
-      if (prior && !data.again) {
-        return { ok: true, text: prior.value, revision: Number(prior.revision), cached: true, capped: true };
-      }
-      return {
-        ok: false,
-        error: "New notes are closed. This button does not call the model or write the board.",
-      };
-    },
-  );
+  .handler(async (): Promise<{ ok: false; error: string }> => {
+    return {
+      ok: false,
+      error: "Stored notes are not public memory. This button does not read them or call the model.",
+    };
+  });

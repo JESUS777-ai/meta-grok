@@ -24,8 +24,8 @@ type ScoreView = {
 
 function MigratePage() {
   const initial = Route.useLoaderData();
-  const [score, setScore] = useState<ScoreView | null>(initial.stored ? (JSON.parse(initial.stored) as ScoreView) : null);
-  const [cached, setCached] = useState(Boolean(initial.stored));
+  const [score] = useState<ScoreView | null>(initial.stored ? (JSON.parse(initial.stored) as ScoreView) : null);
+  const [cached] = useState(Boolean(initial.stored));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const local = initial.local;
@@ -35,12 +35,8 @@ function MigratePage() {
     setError(null);
     try {
       const result = await runMigrationBenchmark();
-      if (!result.ok) {
-        setError(result.error);
-        return;
-      }
-      setScore(result.score);
-      setCached(true);
+      setError(result.error);
+      return;
     } catch (err) {
       setError(err instanceof Error ? err.message : "The comparison failed.");
     } finally {

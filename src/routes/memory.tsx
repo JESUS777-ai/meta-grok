@@ -15,7 +15,7 @@ function MemoryPage() {
       <PageTitle
         kicker="Persistent memory"
         title="A read-only board"
-        lede="Notes already stored here can be read. Visitors cannot add or overwrite them. This store does not follow a Grok user, and it is not Grok memory."
+        lede="Only three public notices are shown. Any other stored key is withheld from every visitor, including its author, because the table has no authenticated owner. This is not Grok memory and it is not encrypted by this app."
       />
       <p className="border border-line bg-lamp-soft p-4 text-sm">
         Writes are closed. Store: {board.store === "hosted" ? "hosted database, kept with the published app" : "preview database, can reset when this session’s server restarts"}.

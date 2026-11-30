@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { isPublicCell } from "@/lib/memory-access";
 
 export type MemoryCell = {
   key: string;
@@ -82,7 +83,7 @@ export const getBoard = createServerFn({ method: "GET" }).handler(async (): Prom
   `;
   return {
     store: dbSource === "neon" ? "hosted" : "preview",
-    cells: cells.map(mapCell),
+    cells: cells.map(mapCell).filter((cell) => isPublicCell(cell.key)),
     runs: runs.map((row) => ({
       id: Number(row.id),
       kind: row.kind,

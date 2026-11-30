@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { requestPlatformNote } from "@/lib/platform.functions";
-import { NOTE_CAP, reviewPacket, type Decision } from "@/lib/platform";
+import { reviewPacket, type Decision } from "@/lib/platform";
 
 export const Route = createFileRoute("/orchestra")({ component: OrchestraPage });
 
@@ -18,18 +18,8 @@ function OrchestraPage() {
     setError(null);
     try {
       const result = await requestPlatformNote({ data: { again } });
-      if (!result.ok) {
-        setError(result.error);
-        return;
-      }
-      setNote(result.text);
-      setNoteMeta(
-        result.capped
-          ? `Cap reached (${NOTE_CAP}). Showing the stored note. No new call.`
-          : result.cached
-            ? `Stored note, revision ${result.revision}. No new call.`
-            : `New note from grok-4.5, revision ${result.revision} of ${NOTE_CAP}.`,
-      );
+      setError(result.error);
+      return;
     } catch (err) {
       setError(err instanceof Error ? err.message : "The request failed.");
     } finally {
