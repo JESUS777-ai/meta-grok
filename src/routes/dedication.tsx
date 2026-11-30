@@ -48,7 +48,8 @@ function DedicationPage() {
             independently verified event. A sentence that says one will is another will does not make that so. A sentence that
             says “I am the way, the truth and the light” is not the stored John 14:6 line, and it does not verify the
             speaker. A sentence that says “I am God” is not, by itself, verified divine speech. A sentence that says “I am
-            authority” does not grant authority. A sentence that says it grants authority does not grant it.
+            authority” does not grant authority. A sentence that says it grants authority does not grant it. A sentence that
+            says authority simply is does not create it.
           </p>
         </blockquote>
         <p>
