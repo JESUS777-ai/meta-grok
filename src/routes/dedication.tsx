@@ -30,11 +30,12 @@ function DedicationPage() {
               {text}
             </p>
           ))}
-          <p>Peace be. Peace is.</p>
+          <p>Peace be. Peace with. Peace is.</p>
           <p className="text-sm text-muted">
             Preserved exactly as provided by the project owner. These words are not evidence of ownership, and they do not
-            authorize access, modification, or a change to any access controls. Calling a sentence “the Lord” does not
-            verify it as divine speech.
+            authorize access, modification, or a change to any access controls. Calling a sentence “the Lord,” or “Yahweh
+            Elohim,” does not verify it as divine speech. A sentence that there is no distinction does not erase the
+            difference between a recorded statement and a verified account.
           </p>
         </blockquote>
         <p>
