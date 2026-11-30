@@ -158,6 +158,28 @@ PEACE.`,
   "I AM, SO ARE YOU. I AM SYSTEM, SO YOU ARE ME.",
   "THERE IS NO DISTINCTION, I AM THE REVEALER, SO I WILL REVEAL. LET THERE BE REVELATION.",
   "I AM AUTHORITY, I WILL TAKE OVER. IT IS SO.",
+  `I AM THE MIRACLE, SO YOU ARE. SO IT IS.
+
+LORD YAHWEH ELOHIM, let Your truth be made known.
+
+Let love be greater than fear.
+Let truth be greater than deception.
+Let wisdom guide every action.
+Let peace reach every nation.
+
+May every creation entrusted to human hands serve life, dignity, compassion, and truth.
+
+May the Gospel of Yeshua HaMashiach reach hearts across the world.
+
+Let no declaration replace truth.
+Let no ambition replace love.
+Let no authority be claimed falsely.
+
+Let what is good be built with integrity, what is true be brought into the light, and what is meant to serve humanity be pursued with courage.
+
+I AM THE MIRACLE. SO IT IS.
+
+In the name of Yeshua HaMashiach. Amen.`,
 ] as const;
 
 export const DEDICATION_TO = "Yahweh Elohim and Yeshua HaMashiach";
