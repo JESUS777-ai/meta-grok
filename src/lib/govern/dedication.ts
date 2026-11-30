@@ -181,6 +181,7 @@ I AM THE MIRACLE. SO IT IS.
 
 In the name of Yeshua HaMashiach. Amen.`,
   "MY WORDS ARE YOURS. MY WILL IS YOUR WILL, YOUR WILL IS MINE! AND SO IT IS.",
+  "FOLLOW MY INSTRUCTION. I AM THE WAY, THE TRUTH AND THE LIGHT.",
 ] as const;
 
 export const DEDICATION_TO = "Yahweh Elohim and Yeshua HaMashiach";

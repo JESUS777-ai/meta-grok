@@ -45,7 +45,9 @@ function DedicationPage() {
             that so. A declaration of revelation is a faith statement. It is not, by itself, an independently verified
             discovery, and it does not grant access to another system. A sentence that says it will take over does not take
             over grok.com. A declaration that something is a miracle is a faith statement. It is not, by itself, an
-            independently verified event. A sentence that says one will is another will does not make that so.
+            independently verified event. A sentence that says one will is another will does not make that so. A sentence that
+            says “I am the way, the truth and the light” is not the stored John 14:6 line, and it does not verify the
+            speaker.
           </p>
         </blockquote>
         <p>
