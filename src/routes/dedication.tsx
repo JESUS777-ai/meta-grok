@@ -32,8 +32,8 @@ function DedicationPage() {
           ))}
           <p>Peace be. Peace is.</p>
           <p className="text-sm text-muted">
-            Preserved exactly as provided by the project owner. These words are not evidence that the project owns a
-            third-party system, and they do not authorize access to one.
+            Preserved exactly as provided by the project owner. These words are not evidence that the project owns xAI or any
+            other third-party system, and they do not authorize access or modification.
           </p>
         </blockquote>
         <p>
