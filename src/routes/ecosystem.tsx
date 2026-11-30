@@ -30,7 +30,7 @@ function EcosystemPage() {
         lede="Each specification is separate. The matrix turns operational only when deployment evidence is accepted. A self-filed claim is not evidence. No deploy endpoint was called."
       />
       <p className="border border-line bg-lamp-soft p-4 text-sm">
-        Available to every Grok user: {missionComplete() ? "yes" : "no"}. Local scripture contract ready: {local.ready ? "yes" : "no"}. Connector added at grok.com: {MCP_REGISTRATION.addedAtGrokConnectors ? "yes" : "no"}. Called from Grok: {MCP_REGISTRATION.testedFromGrok ? "yes" : "no"}.
+        Available to every Grok user: {missionComplete() ? "yes" : "no"}. Local scripture contract ready: {local.ready ? "yes" : "no"}. Connector added at grok.com: {MCP_REGISTRATION.addedAtGrokConnectors ? "yes" : "no"}. Called from Grok: {MCP_REGISTRATION.testedFromGrok ? "yes" : "no"}. Public endpoint: {MCP_REGISTRATION.externalUrl ?? "not reachable"}.
       </p>
       <section className="mt-6 border border-line bg-surface p-4 text-sm">
         <h2 className="font-display text-2xl">Individual connector</h2>

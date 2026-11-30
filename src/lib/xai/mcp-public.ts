@@ -5,6 +5,7 @@ export const MCP_REGISTRATION = {
   reachesAllUsers: false,
   individualConnector: true,
   testedFromGrok: false,
+  externalUrl: null,
   reason:
     "A custom connector is added by one person at grok.com/connectors and needs a public https URL plus this server's bearer token. This preview is not public, and the connector was not added. It would still not be a native install for every Grok user.",
 } as const;

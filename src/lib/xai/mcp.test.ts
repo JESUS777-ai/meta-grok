@@ -9,7 +9,7 @@ describe("local scripture MCP", () => {
   it("lists the quote tool and does not claim a Grok registration", async () => {
     assert.equal(MCP_REGISTRATION.addedAtGrokConnectors, false);
     assert.equal(MCP_REGISTRATION.reachesAllUsers, false);
-    assert.equal(MCP_REGISTRATION.testedFromGrok, false);
+    assert.equal(MCP_REGISTRATION.externalUrl, null);
     assert.equal(CONNECTOR_STEPS.some((step) => step.includes("every Grok user")), true);
     const listed = await handleMcp({ jsonrpc: "2.0", id: 1, method: "tools/list" }, async () => "unused");
     const tools = (listed.body?.result as { tools: { name: string }[] }).tools;
@@ -40,6 +40,16 @@ describe("local scripture MCP", () => {
     const limited = guardMcp({ ...burst, now: 5_030 });
     assert.equal(limited.ok, false);
     if (!limited.ok) assert.equal(limited.status, 429);
+  });
+
+  it("initializes and lists tools only after the bearer check", async () => {
+    const denied = guardMcp({ authorization: null, ip: "init", token });
+    assert.equal(denied.ok, false);
+    const allowed = guardMcp({ authorization: `Bearer ${token}`, ip: "init-ok", token });
+    assert.equal(allowed.ok, true);
+    const opened = await handleMcp({ jsonrpc: "2.0", id: 7, method: "initialize" }, async () => "unused");
+    const result = opened.body?.result as { protocolVersion: string };
+    assert.equal(result.protocolVersion, "2025-03-26");
   });
 
   it("names the World English Bible on a stored quote", async () => {
