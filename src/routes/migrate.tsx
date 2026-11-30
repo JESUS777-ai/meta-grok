@@ -95,7 +95,7 @@ function MigratePage() {
       <section className="mt-8 border-t border-line pt-6">
         <h2 className="font-display text-2xl">Measured against grok-4.5</h2>
         <p className="mt-2 text-muted">
-          One press sends a baseline request with no board, then a successor request that may call recall. At most three short completions. The result is stored once. Further presses reuse it. This spends the app owner’s quota and does not change the model.
+          A stored comparison can be read. A new comparison is closed, so this button does not call the model and does not write the board.
         </p>
         <button
           type="button"
@@ -103,7 +103,7 @@ function MigratePage() {
           disabled={busy || cached}
           className="mt-4 inline-flex min-h-11 items-center bg-lamp px-4 text-bg disabled:opacity-60"
         >
-          {busy ? "Measuring…" : cached ? "Comparison already stored" : "Run the comparison"}
+          {busy ? "Reading…" : cached ? "Comparison already stored" : "Read the stored comparison"}
         </button>
         {error ? <p className="mt-3 text-lamp">{error}</p> : null}
         {score ? (

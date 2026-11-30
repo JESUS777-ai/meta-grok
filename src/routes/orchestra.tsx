@@ -68,26 +68,16 @@ function OrchestraPage() {
       <section className="mt-10 border-t border-line pt-6">
         <h2 className="font-display text-2xl">One note from the platform model</h2>
         <p className="mt-2 text-muted">
-          Pressing the button sends a fixed prompt to grok-4.5, at most 180 tokens. The reply is
-          saved on this app’s board. After {NOTE_CAP} revisions the stored note is returned instead
-          of calling again. This spends the app owner’s quota.
+          A stored note can be read. New notes are closed, so this button does not call the model and does not write the board.
         </p>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-4">
           <button
             type="button"
             disabled={busy}
             onClick={() => ask(false)}
             className="inline-flex min-h-11 items-center justify-center bg-ink px-4 text-bg disabled:opacity-60"
           >
-            {busy ? "Working…" : "Load or request the note"}
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => ask(true)}
-            className="inline-flex min-h-11 items-center justify-center border border-line bg-surface px-4 disabled:opacity-60"
-          >
-            Request another
+            {busy ? "Working…" : "Read the stored note"}
           </button>
         </div>
         {noteMeta ? <p className="mt-3 text-sm text-muted">{noteMeta}</p> : null}

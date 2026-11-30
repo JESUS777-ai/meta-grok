@@ -60,6 +60,7 @@ describe("public release audit", () => {
       secretsClean: true,
       apiNotOnLoad: true,
       phraseDefault: true,
+      boardReadOnly: true,
     });
     assert.equal(releaseReady(ready), true);
     const held = publicReleaseItems({
@@ -70,6 +71,7 @@ describe("public release audit", () => {
       secretsClean: true,
       apiNotOnLoad: true,
       phraseDefault: true,
+      boardReadOnly: true,
     });
     assert.equal(releaseReady(held), false);
   });

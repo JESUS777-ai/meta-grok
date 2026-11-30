@@ -10,7 +10,7 @@
     "Aramaic has no source file and is not verified.",
     "The Chinese, Spanish, French, German, and Russian quotations were not compared with a file stored here.",
     "The English Bible file has a checksum, but it was not downloaded again for this audit.",
-    "The shared memory board can be written by any visitor. Existing rows were left in place.",
+    "The shared board is read-only. Visitors cannot add notes, and the note and comparison buttons do not call the model.",
     "The platform supplies the API key. Nothing asks a person to paste one."
   ]
 }

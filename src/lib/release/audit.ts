@@ -18,6 +18,7 @@ export function publicReleaseItems(input: {
   secretsClean: boolean;
   apiNotOnLoad: boolean;
   phraseDefault: boolean;
+  boardReadOnly: boolean;
 }): ReleaseItem[] {
   return [
     {
@@ -51,7 +52,14 @@ export function publicReleaseItems(input: {
     {
       id: "api-spend",
       status: input.apiNotOnLoad ? "pass" : "hold",
-      detail: "Model calls stay on a button. The model list is reused for ten minutes. A stored note is not requested again.",
+      detail: "Pages do not call the model when they load. The model list is a recorded snapshot. New notes and new comparisons are refused.",
+    },
+    {
+      id: "board",
+      status: input.boardReadOnly ? "pass" : "hold",
+      detail: input.boardReadOnly
+        ? "Visitors cannot add or overwrite board notes. The board is not Grok user memory."
+        : "The shared board still accepts public writes.",
     },
     {
       id: "ranker",

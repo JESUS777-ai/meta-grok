@@ -59,7 +59,7 @@ function SurfacesPage() {
       </ul>
       <section className="mt-8 border-t border-line pt-6">
         <h2 className="font-display text-2xl">Model ids on this key</h2>
-        <p className="mt-2 text-sm text-muted">Snapshot {when}. Refresh spends no completion quota.</p>
+        <p className="mt-2 text-sm text-muted">Recorded snapshot {when}. Refresh does not call the API.</p>
         <ul className="mt-3 space-y-1 text-sm">
           {ids.map((id) => (
             <li key={id} className="border-b border-line py-1">
