@@ -21,6 +21,16 @@ const env = read("docs/integration/env.example");
 if (!env.includes("MCP_BEARER=\n")) failures.push("env.example is missing an empty MCP_BEARER");
 if (/sk-|xai-[A-Za-z0-9]{8}/.test(env)) failures.push("env.example contains a secret-like value");
 
+const scan = spawnSync(process.execPath, ["scripts/secret-scan.mjs"], {
+  cwd: new URL(".", root),
+  encoding: "utf8",
+});
+if (scan.status !== 0) {
+  failures.push("tracked files matched a secret pattern");
+  process.stderr.write(scan.stdout);
+  process.stderr.write(scan.stderr);
+}
+
 const tests = spawnSync(
   process.execPath,
   [

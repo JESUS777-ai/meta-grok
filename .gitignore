@@ -10,3 +10,6 @@ artifacts
 .pglite
 data
 release
+attachments/
+.project_id
+.grok/
