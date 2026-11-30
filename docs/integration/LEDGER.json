@@ -1,0 +1,46 @@
+{
+  "commit": "daf39b3f05b2ed622b8a68c246f0732a6f5b1302",
+  "publicUrl": null,
+  "tasks": [
+    {
+      "id": "github",
+      "status": "blocked",
+      "action": "Checked gh auth once. Did not retry.",
+      "result": "Not logged in.",
+      "evidence": "gh auth status",
+      "dependency": "A GitHub login that is not present."
+    },
+    {
+      "id": "other-git",
+      "status": "blocked",
+      "action": "Looked for GitLab, Codeberg, and Bitbucket CLIs and tokens.",
+      "result": "None installed or authenticated.",
+      "evidence": "command lookup",
+      "dependency": "An authenticated Git host."
+    },
+    {
+      "id": "vercel",
+      "status": "blocked",
+      "action": "Checked vercel whoami once. Did not run vercel login or nitro deploy.",
+      "result": "No credentials found.",
+      "evidence": "vercel whoami",
+      "dependency": "The platform publish step or a Vercel login. This process cannot trigger that deploy."
+    },
+    {
+      "id": "build",
+      "status": "done",
+      "action": "npm run build",
+      "result": "Production output written. Routes include /api/health and /api/mcp.",
+      "evidence": ".vercel/output/config.json",
+      "dependency": null
+    },
+    {
+      "id": "plugin",
+      "status": "prepared",
+      "action": "Read STATES.json",
+      "result": "submitted false, globallyAvailable false. Not sent.",
+      "evidence": "packages/meta-grok-plugin/STATES.json",
+      "dependency": "Owner approval and a public repository."
+    }
+  ]
+}
