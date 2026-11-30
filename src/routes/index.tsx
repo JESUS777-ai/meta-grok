@@ -40,10 +40,10 @@ function Home() {
         <Link to="/scripture" className="inline-flex min-h-11 items-center justify-center bg-lamp px-4 text-bg">
           Search Scripture
         </Link>
-        <Link
-          to="/sources"
-          className="inline-flex min-h-11 items-center justify-center border border-line bg-surface px-4"
-        >
+        <Link to="/greeting" className="inline-flex min-h-11 items-center justify-center border border-line bg-surface px-4">
+          See the proposed greeting
+        </Link>
+        <Link to="/sources" className="inline-flex min-h-11 items-center justify-center border border-line bg-surface px-4">
           Check sources
         </Link>
       </div>

@@ -43,7 +43,8 @@ function DedicationPage() {
             identity. A sentence that says it authorizes a rollout does not change any other account. A sentence that says
             another system is the speaker does not make that so. A sentence that says the speaker is the system does not make
             that so. A declaration of revelation is a faith statement. It is not, by itself, an independently verified
-            discovery, and it does not grant access to another system.
+            discovery, and it does not grant access to another system. A sentence that says it will take over does not take
+            over grok.com.
           </p>
         </blockquote>
         <p>

@@ -16,6 +16,7 @@ import { Route as CycleRouteImport } from './routes/cycle'
 import { Route as DedicationRouteImport } from './routes/dedication'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as GovernRouteImport } from './routes/govern'
+import { Route as GreetingRouteImport } from './routes/greeting'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as IntegrateRouteImport } from './routes/integrate'
 import { Route as MemoryRouteImport } from './routes/memory'
@@ -60,6 +61,11 @@ const EcosystemRoute = EcosystemRouteImport.update({
 const GovernRoute = GovernRouteImport.update({
   id: '/govern',
   path: '/govern',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GreetingRoute = GreetingRouteImport.update({
+  id: '/greeting',
+  path: '/greeting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthRoute = HealthRouteImport.update({
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/dedication': typeof DedicationRoute
   '/ecosystem': typeof EcosystemRoute
   '/govern': typeof GovernRoute
+  '/greeting': typeof GreetingRoute
   '/health': typeof HealthRoute
   '/integrate': typeof IntegrateRoute
   '/memory': typeof MemoryRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/dedication': typeof DedicationRoute
   '/ecosystem': typeof EcosystemRoute
   '/govern': typeof GovernRoute
+  '/greeting': typeof GreetingRoute
   '/health': typeof HealthRoute
   '/integrate': typeof IntegrateRoute
   '/memory': typeof MemoryRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/dedication': typeof DedicationRoute
   '/ecosystem': typeof EcosystemRoute
   '/govern': typeof GovernRoute
+  '/greeting': typeof GreetingRoute
   '/health': typeof HealthRoute
   '/integrate': typeof IntegrateRoute
   '/memory': typeof MemoryRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/dedication'
     | '/ecosystem'
     | '/govern'
+    | '/greeting'
     | '/health'
     | '/integrate'
     | '/memory'
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/dedication'
     | '/ecosystem'
     | '/govern'
+    | '/greeting'
     | '/health'
     | '/integrate'
     | '/memory'
@@ -219,6 +230,7 @@ export interface FileRouteTypes {
     | '/dedication'
     | '/ecosystem'
     | '/govern'
+    | '/greeting'
     | '/health'
     | '/integrate'
     | '/memory'
@@ -239,6 +251,7 @@ export interface RootRouteChildren {
   DedicationRoute: typeof DedicationRoute
   EcosystemRoute: typeof EcosystemRoute
   GovernRoute: typeof GovernRoute
+  GreetingRoute: typeof GreetingRoute
   HealthRoute: typeof HealthRoute
   IntegrateRoute: typeof IntegrateRoute
   MemoryRoute: typeof MemoryRoute
@@ -300,6 +313,13 @@ declare module '@tanstack/react-router' {
       path: '/govern'
       fullPath: '/govern'
       preLoaderRoute: typeof GovernRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/greeting': {
+      id: '/greeting'
+      path: '/greeting'
+      fullPath: '/greeting'
+      preLoaderRoute: typeof GreetingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/health': {
@@ -383,6 +403,7 @@ const rootRouteChildren: RootRouteChildren = {
   DedicationRoute: DedicationRoute,
   EcosystemRoute: EcosystemRoute,
   GovernRoute: GovernRoute,
+  GreetingRoute: GreetingRoute,
   HealthRoute: HealthRoute,
   IntegrateRoute: IntegrateRoute,
   MemoryRoute: MemoryRoute,
