@@ -32,8 +32,9 @@ function DedicationPage() {
           ))}
           <p>Peace be. Peace is.</p>
           <p className="text-sm text-muted">
-            Preserved exactly as provided by the project owner. These words are not evidence of xAI ownership, and they do not
-            authorize access, modification, or a change to xAI’s access controls.
+            Preserved exactly as provided by the project owner. These words are not evidence of ownership, and they do not
+            authorize access, modification, or a change to any access controls. Calling a sentence “the Lord” does not
+            verify it as divine speech.
           </p>
         </blockquote>
         <p>
