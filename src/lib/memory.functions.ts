@@ -93,34 +93,12 @@ export const getBoard = createServerFn({ method: "GET" }).handler(async (): Prom
   };
 });
 
+const BOARD_CLOSED = "The public board is read-only. Visitors cannot add or overwrite notes.";
+
 export const putCell = createServerFn({ method: "POST" })
   .validator((input: unknown) => cellInput.parse(input))
-  .handler(async ({ data }): Promise<{ ok: true; cell: MemoryCell } | { ok: false; error: string }> => {
-    const { getSql } = await import("@/lib/db");
-    const sql = await getSql();
-    const existing = await sql<{ cell_key: string }>`
-      select cell_key from memory_cells where cell_key = ${data.key}
-    `;
-    if (existing.length === 0) {
-      const count = await sql<{ n: number }>`select count(*) as n from memory_cells`;
-      if (Number(count[0]?.n ?? 0) >= 40) {
-        return {
-          ok: false,
-          error: "The board is full for new labels. Existing labels can still be revised.",
-        };
-      }
-    }
-    const rows = await sql<CellRow>`
-      insert into memory_cells (cell_key, value, author, revision)
-      values (${data.key}, ${data.value}, ${data.author}, 1)
-      on conflict (cell_key) do update
-        set value = excluded.value,
-            author = excluded.author,
-            revision = memory_cells.revision + 1,
-            updated_at = now()
-      returning cell_key, value, author, revision, updated_at::text as updated_at
-    `;
-    return { ok: true, cell: mapCell(rows[0]) };
+  .handler(async (): Promise<{ ok: false; error: string }> => {
+    return { ok: false, error: BOARD_CLOSED };
   });
 
 export const recordRun = createServerFn({ method: "POST" })
@@ -129,19 +107,6 @@ export const recordRun = createServerFn({ method: "POST" })
     JSON.parse(data.metricsJson);
     return data;
   })
-  .handler(async ({ data }): Promise<{ ok: true } | { ok: false; error: string }> => {
-    const { getSql } = await import("@/lib/db");
-    const sql = await getSql();
-    const count = await sql<{ n: number }>`select count(*) as n from experiment_runs`;
-    if (Number(count[0]?.n ?? 0) >= 80) {
-      return {
-        ok: false,
-        error: "The public log is full. Older rows are kept; this app does not delete them.",
-      };
-    }
-    await sql`
-      insert into experiment_runs (kind, seed, summary, metrics_json)
-      values (${data.kind}, ${data.seed}, ${data.summary}, ${data.metricsJson})
-    `;
-    return { ok: true };
+  .handler(async (): Promise<{ ok: false; error: string }> => {
+    return { ok: false, error: BOARD_CLOSED };
   });

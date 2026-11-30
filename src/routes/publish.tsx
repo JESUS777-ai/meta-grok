@@ -16,6 +16,7 @@ const items = publicReleaseItems({
   secretsClean: true,
   apiNotOnLoad: true,
   phraseDefault: true,
+  boardReadOnly: true,
 });
 
 const gate = decideRelease({
