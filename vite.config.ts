@@ -146,8 +146,14 @@ function mcpPlugin(): Plugin {
   const attach = (middlewares: Connect.Server) => {
     middlewares.use((req, res, next) => {
       const path = req.url?.split("?")[0];
-      if (path !== "/api/mcp" || req.method !== "POST") {
+      if (path !== "/api/mcp") {
         next();
+        return;
+      }
+      if (req.method !== "POST") {
+        res.statusCode = 405;
+        res.setHeader("content-type", "text/plain; charset=utf-8");
+        res.end("Method not allowed");
         return;
       }
       const chunks: Buffer[] = [];
@@ -161,12 +167,30 @@ function mcpPlugin(): Plugin {
             raw = null;
           }
           const mod = (await import("./src/lib/xai/mcp-scripture.ts")) as {
+            guardMcp: (input: {
+              authorization: string | null;
+              ip: string;
+              token: string | undefined;
+            }) => { ok: true } | { ok: false; status: number; message: string };
             handleMcp: (
               body: unknown,
               quote: (query: string) => Promise<string>,
             ) => Promise<{ status: number; body: Record<string, unknown> | null }>;
             quoteStored: (query: string) => Promise<string>;
           };
+          const forwarded = req.headers["x-forwarded-for"];
+          const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim() || req.socket.remoteAddress || "unknown";
+          const access = mod.guardMcp({
+            authorization: typeof req.headers.authorization === "string" ? req.headers.authorization : null,
+            ip,
+            token: process.env.MCP_BEARER,
+          });
+          if (!access.ok) {
+            res.statusCode = access.status;
+            res.setHeader("content-type", "application/json");
+            res.end(JSON.stringify({ error: access.message }));
+            return;
+          }
           const result = await mod.handleMcp(raw, mod.quoteStored);
           res.statusCode = result.status;
           if (result.body === null) {

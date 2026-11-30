@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { matrix, missionComplete, rolloutParts } from "@/lib/ecosystem";
 import { localScriptureContract } from "@/lib/independent-contract";
-import { MCP_REGISTRATION } from "@/lib/xai/mcp-scripture";
+import { CONNECTOR_STEPS, MCP_REGISTRATION } from "@/lib/xai/mcp-public";
 import { integrationSpecs } from "@/lib/integration-specs";
 
 export const Route = createFileRoute("/ecosystem")({ component: EcosystemPage });
@@ -30,8 +30,16 @@ function EcosystemPage() {
         lede="Each specification is separate. The matrix turns operational only when deployment evidence is accepted. A self-filed claim is not evidence. No deploy endpoint was called."
       />
       <p className="border border-line bg-lamp-soft p-4 text-sm">
-        Available to every Grok user: {missionComplete() ? "yes" : "no"}. Local scripture contract ready: {local.ready ? "yes" : "no"}. Connector added at grok.com: {MCP_REGISTRATION.addedAtGrokConnectors ? "yes" : "no"}.
+        Available to every Grok user: {missionComplete() ? "yes" : "no"}. Local scripture contract ready: {local.ready ? "yes" : "no"}. Connector added at grok.com: {MCP_REGISTRATION.addedAtGrokConnectors ? "yes" : "no"}. Called from Grok: {MCP_REGISTRATION.testedFromGrok ? "yes" : "no"}.
       </p>
+      <section className="mt-6 border border-line bg-surface p-4 text-sm">
+        <h2 className="font-display text-2xl">Individual connector</h2>
+        <ul className="mt-3 space-y-2">
+          {CONNECTOR_STEPS.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ul>
+      </section>
       <ul className="mt-6 space-y-3">
         {rows.map((row) => {
           const spec = integrationSpecs.find((item) => item.id === row.id);

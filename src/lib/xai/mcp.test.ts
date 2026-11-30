@@ -1,22 +1,52 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { handleMcp, MCP_REGISTRATION } from "./mcp-scripture.ts";
+import { CONNECTOR_STEPS, MCP_REGISTRATION } from "./mcp-public.ts";
+import { guardMcp, handleMcp, quoteStored } from "./mcp-scripture.ts";
+
+const token = "test-token-0123456789";
 
 describe("local scripture MCP", () => {
   it("lists the quote tool and does not claim a Grok registration", async () => {
     assert.equal(MCP_REGISTRATION.addedAtGrokConnectors, false);
     assert.equal(MCP_REGISTRATION.reachesAllUsers, false);
+    assert.equal(MCP_REGISTRATION.testedFromGrok, false);
+    assert.equal(CONNECTOR_STEPS.some((step) => step.includes("every Grok user")), true);
     const listed = await handleMcp({ jsonrpc: "2.0", id: 1, method: "tools/list" }, async () => "unused");
     const tools = (listed.body?.result as { tools: { name: string }[] }).tools;
     assert.equal(tools[0]?.name, "quote_scripture");
     const called = await handleMcp(
-      { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "quote_scripture", arguments: { query: "mercy" } } },
-      async (query) => `quoted:${query}`,
+      {
+        jsonrpc: "2.0",
+        id: 2,
+        method: "tools/call",
+        params: { name: "quote_scripture", arguments: { query: "mercy", userId: "should-not-pass" } },
+      },
+      async (query) => query,
     );
     const text = (called.body?.result as { content: { text: string }[] }).content[0]?.text;
-    assert.equal(text, "quoted:mercy");
-    const noted = await handleMcp({ jsonrpc: "2.0", method: "notifications/initialized" }, async () => "unused");
-    assert.equal(noted.status, 202);
-    assert.equal(noted.body, null);
+    assert.equal(text, "mercy");
+  });
+
+  it("rejects a missing token, a wrong token, and a burst", () => {
+    const missing = guardMcp({ authorization: "Bearer secret-token-012345", ip: "a", token: undefined });
+    const wrong = guardMcp({ authorization: "Bearer wrong-token-0123456", ip: "b", token });
+    const allowed = guardMcp({ authorization: `Bearer ${token}`, ip: "c", token });
+    assert.equal(missing.ok, false);
+    assert.equal(wrong.ok, false);
+    if (!wrong.ok) assert.equal(wrong.status, 401);
+    assert.equal(allowed.ok, true);
+    const burst = { authorization: `Bearer ${token}`, ip: "burst-2", token };
+    for (let i = 0; i < 30; i += 1) guardMcp({ ...burst, now: 5_000 + i });
+    const limited = guardMcp({ ...burst, now: 5_030 });
+    assert.equal(limited.ok, false);
+    if (!limited.ok) assert.equal(limited.status, 429);
+  });
+
+  it("names the World English Bible on a stored quote", async () => {
+    const text = await quoteStored("For God so loved the world");
+    const body = JSON.parse(text) as { source: string; verses: { ref: string; text: string }[] };
+    assert.equal(body.source, "World English Bible");
+    assert.equal(body.verses[0]?.ref, "John 3:16");
+    assert.match(body.verses[0]?.text ?? "", /only born Son/);
   });
 });

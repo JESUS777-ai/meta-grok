@@ -1,15 +1,50 @@
+import { timingSafeEqual } from "node:crypto";
 import { answerFromCorpus } from "../bible/answer.ts";
-import { buildIndex, type Verse } from "../bible/rank.ts";
+import { buildIndex } from "../bible/rank.ts";
+import webCorpus from "../bible/web.json" with { type: "json" };
 import { SCRIPTURE_TOOL, scriptureToolOutput } from "./scripture-tool.ts";
 
-export const MCP_REGISTRATION = {
-  path: "/api/mcp",
-  public: false,
-  addedAtGrokConnectors: false,
-  reachesAllUsers: false,
-  reason:
-    "A custom connector is added by one person at grok.com/connectors and needs a public URL. This preview is not public. A remote MCP tool on the API is supplied per request. Neither is a native install for every Grok user.",
-} as const;
+export { CONNECTOR_STEPS, MCP_REGISTRATION } from "./mcp-public.ts";
+
+const WINDOW_MS = 60_000;
+const LIMIT = 30;
+const hits = new Map<string, number[]>();
+
+function bearer(header: string | null): string | null {
+  if (!header) return null;
+  const match = /^Bearer\s+(\S+)$/.exec(header.trim());
+  return match?.[1] ?? null;
+}
+
+function sameSecret(presented: string, expected: string): boolean {
+  const left = Buffer.from(presented);
+  const right = Buffer.from(expected);
+  if (left.length !== right.length) return false;
+  return timingSafeEqual(left, right);
+}
+
+/** Fail closed. A missing host token is not an open endpoint. */
+export function guardMcp(input: {
+  authorization: string | null;
+  ip: string;
+  token: string | undefined;
+  now?: number;
+}): { ok: true } | { ok: false; status: 401 | 429; message: string } {
+  const now = input.now ?? Date.now();
+  const key = input.ip.trim() || "unknown";
+  const recent = (hits.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
+  if (recent.length >= LIMIT) {
+    hits.set(key, recent);
+    return { ok: false, status: 429, message: "Too many requests." };
+  }
+  recent.push(now);
+  hits.set(key, recent);
+  const expected = input.token?.trim() ?? "";
+  if (expected.length < 16) return { ok: false, status: 401, message: "The connector token is not configured." };
+  const presented = bearer(input.authorization);
+  if (!presented || !sameSecret(presented, expected)) return { ok: false, status: 401, message: "Unauthorized." };
+  return { ok: true };
+}
 
 type Rpc = { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: unknown };
 
@@ -52,10 +87,11 @@ export async function handleMcp(
   }
   if (message.method === "tools/call") {
     const params = message.params as { name?: string; arguments?: { query?: unknown } } | undefined;
-    if (params?.name !== "quote_scripture" || typeof params.arguments?.query !== "string") {
-      return { status: 200, body: error(message.id, -32602, "quote_scripture requires a query string.") };
+    const query = params?.arguments?.query;
+    if (params?.name !== "quote_scripture" || typeof query !== "string" || query.trim().length < 2 || query.length > 200) {
+      return { status: 200, body: error(message.id, -32602, "quote_scripture requires one query string.") };
     }
-    const text = await quote(params.arguments.query);
+    const text = await quote(query.trim());
     return {
       status: 200,
       body: { jsonrpc: "2.0", id: message.id ?? null, result: { content: [{ type: "text", text }] } },
@@ -64,12 +100,11 @@ export async function handleMcp(
   return { status: 200, body: error(message.id, -32601, "Method not found") };
 }
 
-let index: ReturnType<typeof buildIndex> | null = null;
+const index = buildIndex((webCorpus as { verses: { book: string; chapter: number; verse: number; text: string }[] }).verses);
 
 export async function quoteStored(query: string): Promise<string> {
-  if (!index) {
-    const web = (await import("../bible/web.json")).default as { verses: Verse[] };
-    index = buildIndex(web.verses);
-  }
-  return scriptureToolOutput(answerFromCorpus(index, query, new Map()));
+  const answer = answerFromCorpus(index, query, new Map());
+  const body = JSON.parse(scriptureToolOutput(answer)) as Record<string, unknown>;
+  body.source = "World English Bible";
+  return JSON.stringify(body);
 }
