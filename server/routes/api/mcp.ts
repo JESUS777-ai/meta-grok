@@ -1,5 +1,6 @@
 import { defineEventHandler, getRequestHeader, readBody, setResponseHeader, setResponseStatus } from "h3";
 import { guardMcp, handleMcp, mcpBody, quoteStored } from "../../../src/lib/xai/mcp-scripture.ts";
+import { publicOrigin } from "../../../src/lib/xai/oauth.ts";
 
 export default defineEventHandler(async (event) => {
   if (event.method !== "POST") {
@@ -14,6 +15,17 @@ export default defineEventHandler(async (event) => {
   });
   if (!access.ok) {
     setResponseStatus(event, access.status);
+    if (access.status === 401) {
+      const origin = publicOrigin(
+        getRequestHeader(event, "x-forwarded-host") ?? getRequestHeader(event, "host"),
+        getRequestHeader(event, "x-forwarded-proto"),
+      );
+      setResponseHeader(
+        event,
+        "www-authenticate",
+        `Bearer realm="meta-grok", resource_metadata="${origin}/.well-known/oauth-protected-resource"`,
+      );
+    }
     return { error: access.message };
   }
   const result = await handleMcp(await readBody(event), quoteStored);

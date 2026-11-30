@@ -3,6 +3,7 @@ import { answerFromCorpus } from "../bible/answer.ts";
 import { buildIndex } from "../bible/rank.ts";
 import webCorpus from "../bible/web.json" with { type: "json" };
 import { FOUNDATIONAL_DECLARATIONS, OWNER_DECLARATIONS } from "../govern/dedication.ts";
+import { accessTokenValid } from "./oauth.ts";
 import { SCRIPTURE_TOOL, scriptureToolOutput } from "./scripture-tool.ts";
 
 export { CONNECTOR_STEPS, MCP_REGISTRATION } from "./mcp-public.ts";
@@ -53,10 +54,9 @@ export function guardMcp(input: {
     return { ok: false, status: 401, message: "The connector token is not configured." };
   }
   const presented = presentedSecret(input.authorization);
-  if (!presented || isDeclaration(presented) || !sameSecret(presented, expected)) {
-    return { ok: false, status: 401, message: "Unauthorized." };
-  }
-  return { ok: true };
+  if (!presented || isDeclaration(presented)) return { ok: false, status: 401, message: "Unauthorized." };
+  if (sameSecret(presented, expected) || accessTokenValid(presented, expected, now)) return { ok: true };
+  return { ok: false, status: 401, message: "Unauthorized." };
 }
 
 type Rpc = { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: unknown };
