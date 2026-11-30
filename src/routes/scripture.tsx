@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
 import { searchScripture, scriptureStudy } from "@/lib/bible/bible.functions";
-import { CORRECTION_KEY, correctionError } from "@/lib/corrections";
+import { CORRECTION_KEY, localCorrection } from "@/lib/corrections";
 
 export const Route = createFileRoute("/scripture")({
   loader: () => scriptureStudy(),
@@ -112,6 +112,9 @@ function ResultView({ result }: { result: SearchResult }) {
           Index, not Scripture: see also {link.to}. {link.note}
         </p>
       ))}
+      {result.original.status === "unavailable" ? (
+        <p className="text-sm text-muted">{result.original.reason}</p>
+      ) : null}
       <p className="text-sm">{answer.note}</p>
       <CorrectionNote refs={answer.scripture.map((hit) => hit.ref)} />
       {answer.invitation ? (
@@ -126,9 +129,9 @@ function CorrectionNote({ refs }: { refs: string[] }) {
   const [message, setMessage] = useState<string | null>(null);
 
   function save() {
-    const error = correctionError(note);
-    if (error) {
-      setMessage(error);
+    const outcome = localCorrection(refs, note, new Date().toISOString());
+    if (!outcome.saved) {
+      setMessage(outcome.error);
       return;
     }
     const prior = window.localStorage.getItem(CORRECTION_KEY);
@@ -139,7 +142,7 @@ function CorrectionNote({ refs }: { refs: string[] }) {
     } catch {
       rows = [];
     }
-    rows.push({ refs, note: note.trim(), at: new Date().toISOString() });
+    rows.push(outcome.record);
     window.localStorage.setItem(CORRECTION_KEY, JSON.stringify(rows.slice(-20)));
     setNote("");
     setMessage("Saved in this browser only. It was not sent to the server, the shared board, or Grok.");

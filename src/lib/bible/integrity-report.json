@@ -1,0 +1,91 @@
+{
+  "sourcesInspected": 6,
+  "versesTested": 31230,
+  "passed": 31230,
+  "failed": 0,
+  "failedRefs": [],
+  "duplicateRefs": [],
+  "emptyRefs": [],
+  "gapRefs": [
+    "Acts 8:37",
+    "Acts 15:34",
+    "Acts 24:7",
+    "Luke 17:36"
+  ],
+  "missingCoverage": [
+    "Aramaic: no file",
+    "Greek: only John 1 and John 2",
+    "Hebrew: only Genesis 1 and Genesis 2"
+  ],
+  "unverifiedTranslations": [
+    "World English Bible"
+  ],
+  "sources": [
+    {
+      "id": "web",
+      "language": "English",
+      "edition": "World English Bible",
+      "path": "src/lib/bible/web.json",
+      "license": "public-domain",
+      "verifiedAgainstDownload": false,
+      "sha256": "83c09858b5b6440c6a8f87ab3d0bf56eac1024c7381a6fd5f93d494bd8b7cfdc",
+      "verses": 31098,
+      "coverage": "66-book English file, 31098 verses"
+    },
+    {
+      "id": "tr-john-1",
+      "language": "Koine Greek",
+      "edition": "Textus Receptus, Stephanus 1550",
+      "path": "src/lib/bible/tr-john.json",
+      "license": "public-domain",
+      "verifiedAgainstDownload": true,
+      "sha256": "cda6d2b1864b5e1d1a40e18aa393e228106cf94b6bf53c80ec627515ed4e3725",
+      "verses": 51,
+      "coverage": "John 1, 51 verses"
+    },
+    {
+      "id": "tr-john-2",
+      "language": "Koine Greek",
+      "edition": "Textus Receptus, Stephanus 1550",
+      "path": "src/lib/bible/tr-john-2.json",
+      "license": "public-domain",
+      "verifiedAgainstDownload": true,
+      "sha256": "5445b9f50cb0962a54b79356aa019b2dc08900c712cfd88ecc7ab414f08beaac",
+      "verses": 25,
+      "coverage": "John 2, 25 verses"
+    },
+    {
+      "id": "wlc-gen-1",
+      "language": "Hebrew",
+      "edition": "Westminster Leningrad Codex",
+      "path": "src/lib/bible/wlc-gen.json",
+      "license": "Free to copy with attribution. https://tanach.us/",
+      "verifiedAgainstDownload": true,
+      "sha256": "da1bbe5604639f34132b9d010341cab39716efd1afc1b620a4be01c294e68bd5",
+      "verses": 31,
+      "coverage": "Genesis 1, 31 verses"
+    },
+    {
+      "id": "wlc-gen-2",
+      "language": "Hebrew",
+      "edition": "Westminster Leningrad Codex",
+      "path": "src/lib/bible/wlc-gen-2.json",
+      "license": "Free to copy with attribution. https://tanach.us/",
+      "verifiedAgainstDownload": true,
+      "sha256": "36f104413b5b56353f8326fc5241cf6adabd3a1cfd292c9f7b464ae4d7afccfa",
+      "verses": 25,
+      "coverage": "Genesis 2, 25 verses"
+    },
+    {
+      "id": "aramaic",
+      "language": "Aramaic",
+      "edition": "No file",
+      "path": null,
+      "license": "",
+      "verifiedAgainstDownload": false,
+      "sha256": "",
+      "verses": 0,
+      "coverage": "None"
+    }
+  ]
+}

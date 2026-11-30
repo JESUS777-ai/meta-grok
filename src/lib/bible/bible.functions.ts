@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { answerFromCorpus } from "@/lib/bible/answer";
-import { GREEK_LABEL, HEBREW_LABEL, originalBeside, type OriginalChapter, type SourceVerse } from "@/lib/bible/original";
+import { GREEK_LABEL, HEBREW_LABEL, originalStatus, type OriginalChapter, type SourceVerse } from "@/lib/bible/original";
 import { crossReferences } from "@/lib/bible/catalog";
 import { asWeights, buildIndex, measureStudy, type Hit, type Verse } from "@/lib/bible/rank";
 import { chooseRanker } from "@/lib/govern/decide";
@@ -81,15 +81,16 @@ export const searchScripture = createServerFn({ method: "POST" })
     answer: { refused: boolean; scripture: Hit[]; note: string; invitation: string | null };
     languages: { label: string; text: string }[];
     links: { to: string; note: string }[];
+    original: { status: "stored"; label: string; text: string } | { status: "unavailable"; reason: string };
   }> => {
     const { index, study, chapters } = await load();
     const weights = data.adapted === true ? asWeights(study.weights) : new Map<string, number>();
     const answer = answerFromCorpus(index, data.query, weights);
-    const top = answer.scripture[0]?.ref;
-    const line = originalBeside(top ?? "", chapters);
-    const languages = line ? [line] : [];
+    const top = answer.scripture[0]?.ref ?? "";
+    const original = originalStatus(top, chapters);
+    const languages = original.status === "stored" ? [{ label: original.label, text: original.text }] : [];
     const links = crossReferences
       .filter((link) => link.from === top)
       .map((link) => ({ to: link.to, note: link.note }));
-    return { answer, languages, links };
+    return { answer, languages, links, original };
   });

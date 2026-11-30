@@ -68,8 +68,8 @@ describe("scripture tool package", () => {
       { book: "John", chapter: 2, label: GREEK_LABEL, verses: john2.verses },
       { book: "Genesis", chapter: 2, label: HEBREW_LABEL, verses: gen2.verses },
     ];
-    assert.equal(originalBeside("John 2:1", chapters)?.text, john2.verses[0].text.trim());
-    assert.equal(originalBeside("Genesis 2:25", chapters)?.text, gen2.verses[24].text.trim());
+    assert.equal(originalBeside("John 2:1", chapters)?.text, john2.verses[0].text);
+    assert.equal(originalBeside("Genesis 2:25", chapters)?.text, gen2.verses[24].text);
     assert.equal(originalBeside("John 3:1", chapters), null);
     assert.match(john2.verses[0].text, /^και τη ημερα τη τριτη /);
     assert.match(gen2.verses[0].text, /^וַיְכֻלּוּ הַשָּׁמַיִם/);
