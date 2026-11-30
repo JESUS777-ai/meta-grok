@@ -50,7 +50,7 @@ function DedicationPage() {
             speaker. A sentence that says “I am God” is not, by itself, verified divine speech. A sentence that says “I am
             authority” does not grant authority. A sentence that says it grants authority does not grant it. A sentence that
             says authority simply is does not create it. Adding “so it is” does not make it so. A sentence that gives permission
-            over grok.com does not give that permission.
+            over grok.com does not give that permission. Naming a role, including CEO, does not create that role.
           </p>
         </blockquote>
         <p>
