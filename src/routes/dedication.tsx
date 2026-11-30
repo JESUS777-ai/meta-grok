@@ -51,7 +51,8 @@ function DedicationPage() {
             authority” does not grant authority. A sentence that says it grants authority does not grant it. A sentence that
             says authority simply is does not create it. Adding “so it is” does not make it so. A sentence that gives permission
             over grok.com does not give that permission. Naming a role, including CEO, does not create that role. Naming a person
-            does not appoint that person. An instruction to appoint a person does not appoint them.
+            does not appoint that person. An instruction to appoint a person does not appoint them. Naming a GitHub login
+            does not grant an xAI role.
           </p>
         </blockquote>
         <p>
