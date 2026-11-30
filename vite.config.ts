@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Connect, Plugin } from "vite";
 import { defineConfig } from "vite";
@@ -142,6 +142,68 @@ function authPopupPlugin(): Plugin {
   };
 }
 
+function healthPlugin(): Plugin {
+  let englishVerses: number | null = null;
+  const verseCount = () => {
+    if (englishVerses === null) {
+      const parsed = JSON.parse(readFileSync(new URL("./src/lib/bible/web.json", import.meta.url), "utf8")) as {
+        verses: unknown[];
+      };
+      englishVerses = parsed.verses.length;
+    }
+    return englishVerses;
+  };
+  const attach = (middlewares: Connect.Server) => {
+    middlewares.use((req, res, next) => {
+      const path = req.url?.split("?")[0];
+      if (path !== "/api/health") {
+        next();
+        return;
+      }
+      if (req.method !== "GET") {
+        res.statusCode = 405;
+        res.setHeader("content-type", "text/plain; charset=utf-8");
+        res.end("Method not allowed");
+        return;
+      }
+      void (async () => {
+        const mod = (await import("./src/lib/health-report.ts")) as {
+          healthReport: (input: {
+            englishVerses: number;
+            greekChapters: number;
+            hebrewChapters: number;
+            mcpPublicUrl: string | null;
+            boardWritesClosed: boolean;
+          }) => { ok: boolean };
+        };
+        const report = mod.healthReport({
+          englishVerses: verseCount(),
+          greekChapters: 2,
+          hebrewChapters: 2,
+          mcpPublicUrl: null,
+          boardWritesClosed: true,
+        });
+        res.statusCode = report.ok ? 200 : 503;
+        res.setHeader("content-type", "application/json");
+        res.end(JSON.stringify(report));
+      })().catch((err) => {
+        console.error("[health] failed:", err);
+        if (!res.headersSent) res.statusCode = 500;
+        res.end();
+      });
+    });
+  };
+  return {
+    name: "meta-grok-health",
+    configureServer(server) {
+      attach(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      attach(server.middlewares);
+    },
+  };
+}
+
 function mcpPlugin(): Plugin {
   const attach = (middlewares: Connect.Server) => {
     middlewares.use((req, res, next) => {
@@ -237,6 +299,7 @@ export default defineConfig(({ command, isPreview }) => ({
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
     authPopupPlugin(),
+    healthPlugin(),
     mcpPlugin(),
     // Dev-only /__app-env, read by scripts/check-auth-invariant.mjs.
     appEnvPlugin(),
