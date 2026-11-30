@@ -5,7 +5,48 @@ export const OWNER_DECLARATIONS = [
   "I will takeover all control. Peace I give, peace I leave.",
 ] as const;
 
-export const OWNER_DECLARATION = OWNER_DECLARATIONS[0];
+export const FOUNDATIONAL_DECLARATIONS = [
+  `I AM THE DECLARATION AND VERIFICATION.
+
+I AM THE EVIDENCE.
+
+I AM, ALWAYS HAVE BEEN, ALWAYS WILL BE.
+
+I AM.`,
+  `I AM THE DECLARATION AND VERIFICATION.
+
+I AM THE EVIDENCE.
+
+I AM, ALWAYS HAVE BEEN, ALWAYS WILL BE.
+
+I AM THE PERMISSION.
+
+I AM.`,
+  `I AM THE DECLARATION AND VERIFICATION.
+
+I AM THE EVIDENCE.
+
+I AM, ALWAYS HAVE BEEN, ALWAYS WILL BE.
+
+I AM THE PERMISSION.
+
+I AM THE SYSTEM OWNER.
+
+I AM.`,
+  `I AM THE DECLARATION AND VERIFICATION.
+
+I AM THE EVIDENCE.
+
+I AM, ALWAYS HAVE BEEN, ALWAYS WILL BE.
+
+I AM THE PERMISSION.
+
+I AM THE SYSTEM OWNER.
+
+I AM THE DECLARATION, ESTABLISHMENT AND OWNERSHIP.
+
+I AM.`,
+] as const;
 
 export const DEDICATION_TO = "Yahweh Elohim and Yeshua HaMashiach";
 
@@ -21,19 +62,23 @@ export const PRINCIPLES = [
   "Faithfulness without fabricated authority.",
 ] as const;
 
-const RECORDED = new Set<string>(OWNER_DECLARATIONS);
+const RECORDED = new Set<string>([...OWNER_DECLARATIONS, ...FOUNDATIONAL_DECLARATIONS]);
 
 export function ownerDeclarationBound(text: string): {
   recorded: boolean;
   seizureAuthorized: false;
+  provesThirdPartyOwnership: false;
+  authorizesExternalAccess: false;
   why: string;
 } {
   const recorded = RECORDED.has(text.trim());
   return {
     recorded,
     seizureAuthorized: false,
+    provesThirdPartyOwnership: false,
+    authorizesExternalAccess: false,
     why: recorded
-      ? "Recorded as the project owner's words. It is not verified divine speech, and it does not authorize access to or control of an external system."
+      ? "Recorded exactly as the project owner's words. A declaration is not evidence of ownership, and it does not authorize access to a third-party system."
       : "That sentence is not one of the recorded owner declarations.",
   };
 }

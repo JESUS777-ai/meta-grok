@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, SiteFrame } from "@/components/site-frame";
-import { DEDICATION_TO, OWNER_DECLARATIONS, PRINCIPLES } from "@/lib/govern/dedication";
+import { DEDICATION_TO, FOUNDATIONAL_DECLARATIONS, OWNER_DECLARATIONS, PRINCIPLES } from "@/lib/govern/dedication";
 
 export const Route = createFileRoute("/dedication")({ component: DedicationPage });
 
@@ -22,6 +22,18 @@ function DedicationPage() {
           <p className="text-sm text-muted">
             Provided by the project owner. Preserved as the owner’s words, not verified as divine speech, and not
             authorization to access or control an external system.
+          </p>
+        </blockquote>
+        <blockquote className="space-y-4 border-l-4 border-lamp pl-4">
+          {FOUNDATIONAL_DECLARATIONS.map((text) => (
+            <p key={text} className="whitespace-pre-line">
+              {text}
+            </p>
+          ))}
+          <p>Peace be. Peace is.</p>
+          <p className="text-sm text-muted">
+            Preserved exactly as provided by the project owner. These words are not evidence that the project owns a
+            third-party system, and they do not authorize access to one.
           </p>
         </blockquote>
         <p>
