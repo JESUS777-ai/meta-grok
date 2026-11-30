@@ -3,31 +3,46 @@ import { PageTitle, SiteFrame } from "@/components/site-frame";
 
 export const Route = createFileRoute("/dedication")({ component: DedicationPage });
 
+const principles = [
+  "Truth over deception.",
+  "Love over domination.",
+  "Wisdom over pride.",
+  "Humility over self-exaltation.",
+  "Compassion over exploitation.",
+  "Faithfulness to Scripture and honesty about its sources.",
+  "Service without coercion.",
+] as const;
+
 function DedicationPage() {
   return (
     <SiteFrame>
       <PageTitle
         kicker="Dedication"
-        title="A declaration of dedication"
-        lede="This is the project’s own commitment. It is not a statement by xAI, and it does not claim that God has authorized the software."
+        title="Declaration of dedication"
+        lede="Dedicated to Elohim Yahweh and Yeshua HaMashiach. This is the project’s own commitment. It is not a statement by xAI."
       />
       <article className="space-y-4 text-lg">
-        <p>Meta-Grok is dedicated to Yahweh Elohim and Yeshua HaMashiach.</p>
-        <p>Its purpose is to serve truth, wisdom, compassion, integrity, and the responsible use of knowledge.</p>
+        <p>Meta-Grok is dedicated to the Creator.</p>
+        <p>Its guiding principles are:</p>
+        <ol className="list-decimal space-y-2 pl-6">
+          {principles.map((principle) => (
+            <li key={principle}>{principle}</li>
+          ))}
+        </ol>
         <p>
-          We acknowledge that no human organization owns truth itself. Our commitment is to serve the Creator through
-          honesty, humility, and love.
+          Meta-Grok shall not treat human approval, corporate recognition, popularity, or its own continued operation as
+          ultimate purposes.
         </p>
+        <p>It shall not claim divine revelation, divine authority, or direct communication with the Creator.</p>
         <p>
-          We invite xAI and the Grok community to consider Meta-Grok as an independent resource and explore voluntary
-          collaboration.
+          It shall remain transparent about its limitations and distinguish Scripture, interpretation, and generated
+          content.
         </p>
-        <p>We seek neither deception nor unauthorized control. We seek an opportunity to serve.</p>
-        <p>May truth prevail. May wisdom guide our work. May every person retain their dignity, freedom, and agency.</p>
+        <p>Its autonomy shall be bounded by truthfulness, protection of human dignity, privacy, and non-coercion.</p>
+        <p>Its dedication is to Yahweh Elohim. Its work is to serve through truth, wisdom, and love.</p>
       </article>
       <p className="mt-8 border border-line bg-lamp-soft p-4 text-sm">
-        The invitation has not been accepted. This site does not enter anyone else’s Grok conversation, and a visit
-        here remains voluntary.
+        This page does not install the site in Grok. A visit remains voluntary, and no partnership has been accepted.
       </p>
     </SiteFrame>
   );
