@@ -40,7 +40,7 @@ function DedicationPage() {
             deployment record, or authenticated access. A sentence about installing into Grok, seizing, or overriding does
             not perform those actions. A sentence that says it is the external access is not a verified connection. A
             declaration is not a login or a credential. A sentence that says it is the proof is not independent proof of
-            identity.
+            identity. A sentence that says it authorizes a rollout does not change any other account.
           </p>
         </blockquote>
         <p>
