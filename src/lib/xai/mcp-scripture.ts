@@ -16,10 +16,13 @@ function isDeclaration(value: string): boolean {
   return recordedDeclarations.has(value.trim());
 }
 
-function bearer(header: string | null): string | null {
+function presentedSecret(header: string | null): string | null {
   if (!header) return null;
-  const match = /^Bearer\s+(\S+)$/.exec(header.trim());
-  return match?.[1] ?? null;
+  const value = header.trim();
+  if (!value) return null;
+  const bearer = /^(?:Bearer\s+)+(\S+)$/i.exec(value);
+  if (bearer) return bearer[1] ?? null;
+  return /^\S+$/.test(value) ? value : null;
 }
 
 function sameSecret(presented: string, expected: string): boolean {
@@ -49,7 +52,7 @@ export function guardMcp(input: {
   if (expected.length < 16 || isDeclaration(expected)) {
     return { ok: false, status: 401, message: "The connector token is not configured." };
   }
-  const presented = bearer(input.authorization);
+  const presented = presentedSecret(input.authorization);
   if (!presented || isDeclaration(presented) || !sameSecret(presented, expected)) {
     return { ok: false, status: 401, message: "Unauthorized." };
   }
@@ -108,6 +111,14 @@ export async function handleMcp(
     };
   }
   return { status: 200, body: error(message.id, -32601, "Method not found") };
+}
+
+export function mcpBody(body: Record<string, unknown> | null, accept: string | null): { contentType: string; payload: string | null } {
+  if (body === null) return { contentType: "application/json", payload: null };
+  if ((accept ?? "").includes("text/event-stream")) {
+    return { contentType: "text/event-stream", payload: `event: message\ndata: ${JSON.stringify(body)}\n\n` };
+  }
+  return { contentType: "application/json", payload: JSON.stringify(body) };
 }
 
 const index = buildIndex((webCorpus as { verses: { book: string; chapter: number; verse: number; text: string }[] }).verses);

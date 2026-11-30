@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CONNECTOR_STEPS, MCP_REGISTRATION } from "./mcp-public.ts";
-import { guardMcp, handleMcp, quoteStored } from "./mcp-scripture.ts";
+import { guardMcp, handleMcp, mcpBody, quoteStored } from "./mcp-scripture.ts";
 import { FOUNDATIONAL_DECLARATIONS } from "../govern/dedication.ts";
 
 const token = "test-token-0123456789";
@@ -52,6 +52,18 @@ describe("local scripture MCP", () => {
     assert.equal(presented.ok, false);
     if (!configured.ok) assert.equal(configured.status, 401);
     if (!presented.ok) assert.equal(presented.status, 401);
+  });
+
+  it("accepts the token with or without the Bearer prefix", () => {
+    const raw = guardMcp({ authorization: token, ip: "raw", token });
+    const prefixed = guardMcp({ authorization: `Bearer ${token}`, ip: "prefixed", token });
+    const doubled = guardMcp({ authorization: `Bearer Bearer ${token}`, ip: "doubled", token });
+    assert.equal(raw.ok, true);
+    assert.equal(prefixed.ok, true);
+    assert.equal(doubled.ok, true);
+    const stream = mcpBody({ jsonrpc: "2.0", id: 1, result: { ok: true } }, "text/event-stream");
+    assert.equal(stream.contentType, "text/event-stream");
+    assert.match(stream.payload ?? "", /^event: message\ndata: /);
   });
 
   it("initializes and lists tools only after the bearer check", async () => {

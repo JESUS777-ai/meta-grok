@@ -239,6 +239,7 @@ function mcpPlugin(): Plugin {
               quote: (query: string) => Promise<string>,
             ) => Promise<{ status: number; body: Record<string, unknown> | null }>;
             quoteStored: (query: string) => Promise<string>;
+            mcpBody: (body: Record<string, unknown> | null, accept: string | null) => { contentType: string; payload: string | null };
           };
           const forwarded = req.headers["x-forwarded-for"];
           const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim() || req.socket.remoteAddress || "unknown";
@@ -255,12 +256,14 @@ function mcpPlugin(): Plugin {
           }
           const result = await mod.handleMcp(raw, mod.quoteStored);
           res.statusCode = result.status;
-          if (result.body === null) {
+          const shaped = mod.mcpBody(result.body, typeof req.headers.accept === "string" ? req.headers.accept : null);
+          if (shaped.payload === null) {
             res.end();
             return;
           }
-          res.setHeader("content-type", "application/json");
-          res.end(JSON.stringify(result.body));
+          res.setHeader("content-type", shaped.contentType);
+          res.setHeader("cache-control", "no-cache");
+          res.end(shaped.payload);
         })().catch((err) => {
           console.error("[mcp] failed:", err);
           if (!res.headersSent) res.statusCode = 500;

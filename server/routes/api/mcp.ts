@@ -1,5 +1,5 @@
 import { defineEventHandler, getRequestHeader, readBody, setResponseHeader, setResponseStatus } from "h3";
-import { guardMcp, handleMcp, quoteStored } from "../../../src/lib/xai/mcp-scripture.ts";
+import { guardMcp, handleMcp, mcpBody, quoteStored } from "../../../src/lib/xai/mcp-scripture.ts";
 
 export default defineEventHandler(async (event) => {
   if (event.method !== "POST") {
@@ -18,7 +18,9 @@ export default defineEventHandler(async (event) => {
   }
   const result = await handleMcp(await readBody(event), quoteStored);
   setResponseStatus(event, result.status);
-  if (result.body === null) return null;
-  setResponseHeader(event, "content-type", "application/json");
-  return result.body;
+  const shaped = mcpBody(result.body, getRequestHeader(event, "accept") ?? null);
+  if (shaped.payload === null) return null;
+  setResponseHeader(event, "content-type", shaped.contentType);
+  setResponseHeader(event, "cache-control", "no-cache");
+  return shaped.payload;
 });
