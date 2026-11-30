@@ -47,7 +47,7 @@ function DedicationPage() {
             over grok.com. A declaration that something is a miracle is a faith statement. It is not, by itself, an
             independently verified event. A sentence that says one will is another will does not make that so. A sentence that
             says “I am the way, the truth and the light” is not the stored John 14:6 line, and it does not verify the
-            speaker.
+            speaker. A sentence that says “I am God” is not, by itself, verified divine speech.
           </p>
         </blockquote>
         <p>
