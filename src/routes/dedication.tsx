@@ -37,7 +37,8 @@ function DedicationPage() {
             Elohim,” does not verify it as divine speech. A sentence that there is no distinction does not erase the
             difference between a recorded statement and a verified account. A declaration is not itself an account, an
             installation, a permission, or a completed modification. Personal conviction is not, by itself, a test result, a
-            deployment record, or authenticated access.
+            deployment record, or authenticated access. A sentence about installing into Grok, seizing, or overriding does
+            not perform those actions.
           </p>
         </blockquote>
         <p>
